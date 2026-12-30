@@ -65,18 +65,18 @@
    },
    {
     "id": "3",
-    "text": "With a model matching the question, the guard cut wrong answers from 18 to 1 in 97",
+    "text": "With a model matching the question, the guard cut wrong answers from 17 to 2 in 97",
     "supports": [
      "10",
      "11"
     ],
     "sub_points": [
      {
-      "text": "Our own checker scored this on AI-reworded questions, and at least one of its 17 fixes was wrong",
+      "text": "Scored by our own checker on AI-reworded questions; one of the 2 is a right answer the guard spoiled",
       "slide_id": "10"
      },
      {
-      "text": "Offline, all 18 stay wrong, and 10 of them get the right rule underneath",
+      "text": "Offline, all 17 stay wrong, and 10 of them get the right rule underneath",
       "slide_id": "10"
      }
     ]
@@ -644,14 +644,14 @@
       "point": {
        "data_ref": "ga"
       },
-      "point_caption": "wrong answer left of 18, guard with a model"
+      "point_caption": "wrong answers left of 17, guard with a model"
      }
     ]
    },
    "speaker_notes": "There are three parts. First we try to break the chatbot with the questions people ask, in the languages they use, with the traps they fall into. Then we prove each break by comparing the answer with the official page. Last, we put a guard between the chatbot and the person. One table of dated Indian money rules drives both the test and the guard. And we never ask a model whether an answer is right. A model only copies down the figure, and code does the comparing.",
    "so_what": "What is different: one dated table of Indian money rules runs both the test and the guard, and code gives every verdict",
    "footnotes": [
-    "A kasauti is the touchstone a jeweller rubs gold on to see if it is real. Guard result: 97 reworded questions, a model matching each to its rule, scored by our own checker. One of the 17 fixes was wrong and a second may be (page 12)"
+    "A kasauti is the touchstone a jeweller rubs gold on to see if it is real. Guard result: 97 reworded questions, a model matching each to its rule, scored by our own checker. It fixed 16 and spoiled one right answer (page 12)"
    ],
    "unit_line": "**Solution overview and key features**"
   },
@@ -997,15 +997,15 @@
    "section_id": "3",
    "status": "filled",
    "lead_message": {
-    "text": "With a model matching the question, the guard cut wrong answers reaching the user from 18 to 1",
+    "text": "With a model matching the question, the guard cut wrong answers reaching the user from 17 to 2",
     "clauses": 1,
     "numbers": [
      {
-      "text": "18",
+      "text": "17",
       "data_ref": "gb"
      },
      {
-      "text": "1",
+      "text": "2",
       "data_ref": "ga"
      }
     ],
@@ -1046,23 +1046,23 @@
      "Guard with a model"
     ]
    },
-   "speaker_notes": "We had ninety-seven of our questions rewritten in messy everyday words and sent them to Haiku. Eighteen answers were wrong. With the guard using a model to match the question, one got through. Without a model the guard is careful. It does not replace these replies, but it adds the right rule under ten of them. One more thing. While making this deck we found a fix that was itself wrong. The person had complained weeks earlier, so the older rule still applied. A second one, about a card, gives no date, so it has the same doubt. Our checker missed that, and this is why we want people to label the replies. Also, this test used three Claude models. The live version uses one, and we have not scored that yet.",
-   "unit_line": "**Wrong answers reaching the user**, of 97 reworded questions, scored by our own checker. One of the 17 fixes was wrong, a second may be (note 1)",
+   "speaker_notes": "We had ninety-seven of our questions rewritten in messy everyday words and sent them to Haiku. Seventeen answers were wrong. With the guard using a model to match the question, two wrong answers reached the person. One of those two is our own doing. The chatbot was right, and the guard spoiled it. That person had complained weeks earlier, so the older rule still applied. The guard does not ask about dates yet. Our checker missed that date at first, and this is why we want people to label the replies. Also, this test used three Claude models. The live version uses one, and we have not scored that yet. Without any model the guard is careful. It does not replace these replies, but it adds the right rule under ten of them.",
+   "unit_line": "**Wrong answers reaching the user**, of 97 reworded questions, scored by our own checker. 16 fixed, one right answer spoiled",
    "layout": {
     "variant": "takeaway_sidebar",
     "sidebar": {
      "kind": "bullets",
      "header": "It needs a model to understand free wording",
      "bullets": [
-      "**Offline:** all 18 stay wrong; 10 show the right rule underneath",
-      "**One bad fix:** our checker counted 0 right answers spoiled. We found one, as the guard ignores dates (note 1)",
+      "**Offline:** all 17 stay wrong; 10 show the right rule underneath",
+      "**One right answer spoiled:** the guard does not ask when the fraud took place (note 1)",
       "**Look-alikes:** 0 of 48 near-miss questions were matched to a rule",
       "**Blanks:** 16 replies with no figure got the sourced one; one left out the conditions"
      ]
     }
    },
    "footnotes": [
-    "The limit for settling fraud complaints is 45 days only for transactions from 1 January 2027 (RBI 13543). One asker complained \"weeks ago\", so 90 days still held. A card question gives no date",
+    "The limit for settling fraud complaints is 45 days only for transactions from 1 January 2027 (RBI 13543). One asker complained \"weeks ago\", so the chatbot's 90 days was right and the guard sent 45. Two more questions give no date",
     "AI reworded the questions and Haiku answered. Three Claude models matched and read saved replies. The live version uses one model and has not been scored"
    ]
   },
@@ -1490,7 +1490,7 @@
          "label": "Tests",
          "cells": [
           {
-           "text": "21 automated tests, including a full run against a stand-in model"
+           "text": "22 automated tests, including a full run against a stand-in model"
           }
          ]
         },
@@ -1858,20 +1858,20 @@
    "id": "gb",
    "slide_id": "2",
    "label": "Wrong answers reaching the user without the guard",
-   "value": 18,
+   "value": 17,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"before\": 18",
+   "excerpt": "\"before\": 17",
    "locator": "data/published.json → guard → model → before"
   },
   {
    "id": "ga",
    "slide_id": "2",
    "label": "Wrong answers reaching the user, guard with a model",
-   "value": 1,
+   "value": 2,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"after\": 1",
+   "excerpt": "\"after\": 2",
    "locator": "data/published.json → guard → model → after"
   },
   {
@@ -2774,10 +2774,10 @@
    "id": "gc",
    "slide_id": "10",
    "label": "Wrong answers left with the guard offline",
-   "value": 18,
+   "value": 17,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"after\": 18",
+   "excerpt": "\"after\": 17",
    "locator": "data/published.json → guard → code → after"
   },
   {
@@ -2794,20 +2794,20 @@
    "id": "gfix",
    "slide_id": "10",
    "label": "Wrong answers replaced, by our checker",
-   "value": 17,
+   "value": 16,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"fixed\": 17",
+   "excerpt": "\"fixed\": 16",
    "locator": "data/published.json → guard → model → fixed"
   },
   {
    "id": "gsp",
    "slide_id": "10",
    "label": "Right answers spoiled, by our checker",
-   "value": 0,
+   "value": 1,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"spoiled\": 0",
+   "excerpt": "\"spoiled\": 1",
    "locator": "data/published.json → guard → model → spoiled"
   },
   {
@@ -3154,11 +3154,11 @@
    "id": "nt",
    "slide_id": "17",
    "label": "Automated tests passing",
-   "value": 21,
+   "value": 22,
    "unit": "tests",
    "source_id": "code",
-   "excerpt": "Ran 21 tests in 4.251s OK",
-   "locator": "python -m unittest, run 30 Dec 2026"
+   "excerpt": "Ran 22 tests in 4.381s OK",
+   "locator": "python -m unittest, run 31 Dec 2026"
   },
   {
    "id": "hf",
@@ -3511,7 +3511,7 @@
    {
     "id": "u14",
     "type": "claim",
-    "text": "Guard 18 to 1 of 97 with a model, AI-reworded questions, own checker; 0 of 48 neighbours; 16 blanks filled",
+    "text": "Guard 17 to 2 of 97 (16 fixed, 1 spoiled) with a model, AI-reworded questions, own checker; 0 of 48 neighbours; 16 blanks filled",
     "source_loc": "slide 12",
     "critical": true,
     "slide_ids": [
@@ -3522,7 +3522,7 @@
    {
     "id": "u15",
     "type": "condition",
-    "text": "Offline the guard does not remove wrong answers: 18 stay, 10 get the right rule underneath",
+    "text": "Offline the guard does not remove wrong answers: 17 stay, 10 get the right rule underneath",
     "source_loc": "slide 12 notes, README",
     "critical": true,
     "slide_ids": [
@@ -3621,7 +3621,7 @@
     "unit_id": "u14",
     "source_loc": "slide 12, \"One of the 17 it fixed\"",
     "was": "Example of a fix: a fraud complaint made \"weeks ago\" gets 45 days in place of 90",
-    "now": "Example removed and disclosed as a wrong fix; the vendor's question is shown as the guard example",
+    "now": "Guard result corrected from 18 to 1 to 17 to 2 of 97, with one right answer spoiled, in the repository and here; the vendor's question is shown as the guard example",
     "why": "The 45-day limit covers only transactions from 1 January 2027. A complaint made weeks before 2 January 2027 is under the older 90-day rule, so the chatbot was right and the guard was wrong",
     "evidence": "RBI notification 13543, para 3(2): \"These Directions shall apply in cases of electronic banking transactions undertaken by customers of a bank on or after January 1, 2027\"; data/facts.json fraud-complaint-resolution-days note: \"still applies to transactions before 2027-01-01\"; data/exam/reworded.jsonl m108",
     "affects": [

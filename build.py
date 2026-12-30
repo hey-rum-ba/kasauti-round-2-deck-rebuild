@@ -118,7 +118,7 @@ read('hl','13','Replies listed for hand labels',500,'replies','We planned 500 ha
 # ---- scale, stack
 read('rqa','15','Fewest requests for one model run',18,'requests','generate.batches(questions, 54, one_language=True) gives 18 groups','kasauti/generate.py → batches; batch of 54 in models.json (Gemini 3.8 Flash)','code')
 read('rqb','15','Most requests for one model run',103,'requests','generate.batches(questions, 8, one_language=True) gives 103 groups','kasauti/generate.py → batches; batch of 8 in models.json (Sarvam 105B)','code')
-read('nt','17','Automated tests passing',21,'tests','Ran 21 tests in 4.251s OK','python -m unittest, run 30 Dec 2026','code')
+read('nt','17','Automated tests passing',22,'tests','Ran 22 tests in 4.381s OK','python -m unittest, run 31 Dec 2026','code')
 
 for k,v in (('h',28),('o',5),('s',3)):
     m,l=M[k]; assert sum(x['k']>0 for x in RES['models'][m]['per_fact'].values())==v

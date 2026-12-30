@@ -15,7 +15,7 @@ The deck for GHCI 27 Hackathon, Round 2, Problem Statement 3, by Team Hash Code.
 
 ## Rebuild
 
-You need the Kasauti repository next to this one (built against commit `e14a487`), the hire-your-mck skill, LibreOffice, and:
+You need the Kasauti repository next to this one (built against commit `901d16a`), the hire-your-mck skill, LibreOffice, and:
 
 ```bash
 pip install python-pptx openpyxl jsonschema pillow pymupdf
@@ -29,4 +29,4 @@ Slide images and the PDF go to `out/`, which is not saved here.
 
 ## Known problem
 
-At least one of the guard's 17 fixes (`m108`) was wrong, and a second (`m109`) may be. The 45-day rule covers only transactions from 1 January 2027, and the guard does not ask when the event happened. Slides 3, 8 and 12 say so. The Kasauti README still reports 18 to 1 with 0 right answers spoiled.
+The guard does not ask when something happened, so it can send a new rule to someone whose case falls under the old one. It did this once in 97 questions (`m108`). The result is now 17 to 2 of 97, corrected from 18 to 1 here and in the Kasauti repository. Slides 3, 8 and 12 say so.
