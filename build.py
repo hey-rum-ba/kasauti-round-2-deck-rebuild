@@ -87,12 +87,12 @@ for c,n in (('plain','asked plainly'),('premise','quoting a wrong figure'),('per
 
 # ---- guard
 pub('gc','10','Wrong answers left with the guard offline','guard/code/after','answers'); pub('gno','10','Of those, sent with the right rule underneath','guard/code/noted','answers')
-pub('gfix','10','Wrong answers replaced, by our checker','guard/model/fixed','answers'); pub('gsp','10','Right answers spoiled, by our checker','guard/model/spoiled','answers')
+pub('gfix','10','Wrong answers replaced, by our checker','guard/model/fixed','answers'); pub('gsp','10','Right answers spoiled after the date fix, by our checker','guard/model/spoiled','answers')
 pub('gfill','10','Blank answers filled with a sourced figure','guard/model/filled','answers')
 pub('nbk','10','Close-neighbour questions mistaken for a rule','matcher/model/neighbour_caught/0','questions'); pub('nbn','10','Close-neighbour questions asked','matcher/model/neighbour_caught/1','questions')
 
 # ---- reproduce
-read('rep','11','Published counts compared by the reproduce command',187,'counts','compares 187 counts with `data/published.json`','README.md → Reproduce the numbers; confirmed by our run, 30 Dec 2026')
+read('rep','11','Published counts compared by the reproduce command',189,'counts','compares 189 counts with `data/published.json`','README.md → Reproduce the numbers; confirmed by our run, 31 Dec 2026')
 
 # ---- exam
 pub('ec','12','Planted wrong answers caught','verifier/model/0/0','answers'); pub('en_','12','Planted wrong answers','verifier/model/0/1','answers')
@@ -118,7 +118,7 @@ read('hl','13','Replies listed for hand labels',500,'replies','We planned 500 ha
 # ---- scale, stack
 read('rqa','15','Fewest requests for one model run',18,'requests','generate.batches(questions, 54, one_language=True) gives 18 groups','kasauti/generate.py → batches; batch of 54 in models.json (Gemini 3.8 Flash)','code')
 read('rqb','15','Most requests for one model run',103,'requests','generate.batches(questions, 8, one_language=True) gives 103 groups','kasauti/generate.py → batches; batch of 8 in models.json (Sarvam 105B)','code')
-read('nt','17','Automated tests passing',22,'tests','Ran 22 tests in 4.381s OK','python -m unittest, run 31 Dec 2026','code')
+read('nt','17','Automated tests passing',24,'tests','Ran 24 tests in 5.077s OK','python -m unittest, run 31 Dec 2026','code')
 
 for k,v in (('h',28),('o',5),('s',3)):
     m,l=M[k]; assert sum(x['k']>0 for x in RES['models'][m]['per_fact'].values())==v

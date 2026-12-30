@@ -28,10 +28,10 @@ slide('2','2','Kasauti breaks the chatbot, proves each break, then puts a guard 
  {'kind':'process','steps':[
   {'header':'Break it','detail':['Everyday questions in four ways of writing','Traps: a wrong figure quoted, an amount just past a limit, a different person'],'point':ref('nq'),'point_caption':'questions put to each of three models'},
   {'header':'Prove it','detail':['A language model copies down the figure each reply claims','Plain code compares that figure with the official rule and gives the verdict'],'point':ref('allw'),'point_caption':'wrong answers found in 2,406 replies','emphasis':True},
-  {'header':'Fix it','detail':['The guard sits between any chatbot and the person','It swaps a wrong figure for the official one, with its link'],'point':ref('ga'),'point_caption':'wrong answers left of 17, guard with a model'}]},
+  {'header':'Fix it','detail':['The guard sits between any chatbot and the person','It swaps a wrong figure for the official one, with its link'],'point':ref('ga'),'point_caption':'wrong answer left of 17, guard with a model'}]},
  rat='Happens in steps -> process',
  so_what='What is different: one dated table of Indian money rules runs both the test and the guard, and code gives every verdict',
- footnotes=['A kasauti is the touchstone a jeweller rubs gold on to see if it is real. Guard result: 97 reworded questions, a model matching each to its rule, scored by our own checker. It fixed 16 and spoiled one right answer (page 12)'])
+ footnotes=['A kasauti is the touchstone a jeweller rubs gold on to see if it is real. Guard result: 97 reworded questions, a model matching each to its rule, scored by our own checker. It was 2 before we fixed a date fault (page 12)'])
 
 slide('3','1','The small model got nearly one answer in five wrong; the two larger ones slipped only on the newest rules','bar-table','item',
  {'kind':'bartable','label_header':'Model tested','columns':[{'header':'Wrong answers, % of 802'},{'header':'Wrong with no warning, answers'},{'header':'Likely range, 95%','kind':'text'},{'header':'Where it went wrong','kind':'text'}],
@@ -103,16 +103,16 @@ slide('9','2','GenAI reads the replies without being told the right answer; code
  footnotes=['All runs went through Claude Code sub-agents (helper sessions of a coding tool) told to use no lookup tools, not a plain API (a direct connection to the model). Connections for other providers are written and tested on a stand-in server. Source: README.md, models.json'])
 S[-1]['body']['rows'][-1]['highlight']=True
 
-slide('10','3','With a model matching the question, the guard cut wrong answers reaching the user from 17 to 2','bar-ranking','item',
+slide('10','3','With a model matching the question, the guard cut wrong answers reaching the user from 17 to 1','bar-ranking','item',
  ch('column',['No guard','Guard offline, plain code','Guard with a model'],[('Wrong answers reaching the user',['gb','gc','ga'])],sort='none',value_format='0',highlight=['Guard with a model']),
- nums=[('17','gb'),('2','ga')],hl=['Guard with a model'],rat='Before and after, with the offline mode shown -> columns',
- unit_line='**Wrong answers reaching the user**, of 97 reworded questions, scored by our own checker. 16 fixed, one right answer spoiled',
+ nums=[('17','gb'),('1','ga')],hl=['Guard with a model'],rat='Before and after, with the offline mode shown -> columns',
+ unit_line='**Wrong answers reaching the user**, of 97 reworded questions, scored by our own checker. It was 2 before a date fix (note 1)',
  layout=side('It needs a model to understand free wording',[
   '**Offline:** all 17 stay wrong; 10 show the right rule underneath',
-  '**One right answer spoiled:** the guard does not ask when the fraud took place (note 1)',
+  '**A fault we fixed:** the guard spoiled one right answer, so it now sends both figures when a date decides (note 1)',
   '**Look-alikes:** 0 of 48 near-miss questions were matched to a rule',
-  '**Blanks:** 16 replies with no figure got the sourced one; one left out the conditions']),
- footnotes=['The limit for settling fraud complaints is 45 days only for transactions from 1 January 2027 (RBI 13543). One asker complained "weeks ago", so the chatbot\'s 90 days was right and the guard sent 45. Two more questions give no date',
+  '**Blanks:** 16 replies with no figure got the sourced one']),
+ footnotes=['The limit for settling fraud complaints is 45 days only for transactions from 1 January 2027 (RBI 13543). One asker complained "weeks ago", so the chatbot\'s 90 days was right. We fixed this after the test showed it, so the last step from 2 to 1 is not independent evidence',
   'AI reworded the questions and Haiku answered. Three Claude models matched and read saved replies. The live version uses one model and has not been scored'])
 
 slide('11','3','The prototype runs today: the vendor gets the current limit with its official link','text-columns','structure',
@@ -173,7 +173,7 @@ slide('16','5','We designed Kasauti for four groups, starting with those who alr
 
 slide('17','5','The engine needs only Python; here is every model and tool we used','multi-chart-panel','structure',
  {'kind':'panels','panels':[
-  {'header':'The stack is small enough to run on a laptop','body':T(['What we use'],[('Engine','Python 3.10 or newer, standard library only'),('Pages','HTML, CSS and JavaScript, one file each, no framework'),('Tests','22 automated tests, including a full run against a stand-in model'),('Hosting','Runs on a laptop. The scorecard is one file, ready for GitHub Pages'),('Reproduce','One command scores all 2,406 replies again and checks 187 counts, offline. A Google Colab notebook tests more models')],'definition')},
+  {'header':'The stack is small enough to run on a laptop','body':T(['What we use'],[('Engine','Python 3.10 or newer, standard library only'),('Pages','HTML, CSS and JavaScript, one file each, no framework'),('Tests','24 automated tests, including a full run against a stand-in model'),('Hosting','Runs on a laptop. The scorecard is one file, ready for GitHub Pages'),('Reproduce','One command scores all 2,406 replies again and checks 189 counts, offline. A Google Colab notebook tests more models')],'definition')},
   {'header':'Claude models answered, read and built','body':T(['Model or tool'],[('Tested','Claude Haiku 5.5, Opus 5.6 and Sonnet 5.6'),('Readers','Claude Sonnet 5.6, then Claude Opus 5.6'),('Matcher','Claude Haiku 5.5'),('Exam text','Claude Sonnet 5.6'),('Builder','Claude, in Claude Code, wrote the code and drafts and read the rule pages. We chose the idea, direct the work and answer for it'),('Ready','Not yet run: Gemini, Sarvam 105B, gpt-oss, Qwen, OpenAI, Ollama'),('Deck, video','hire-your-mck skill, python-pptx, LibreOffice, PptxGenJS; Playwright, FFmpeg, Kokoro voice')],'definition')}]},
  rat='Two lists side by side -> panels',unit_line='**Technology stack**, and the full list of models and tools',
  footnotes=['Full list, as the hackathon rules ask. Code and data: github.com/hey-rum-ba/kasauti (MIT licence)'])
@@ -193,7 +193,7 @@ def u(id,ty,text,loc,sl,crit=True): U.append(dict(id=id,type=ty,text=text,source
 u('u1','claim','A vendor asked if ₹10,000 was right; the chatbot said yes, after the limit rose to ₹15,000 on 27 Aug 2025; ₹5,000 less than she could borrow','slide 2',['1'])
 u('u3','answer','Kasauti breaks the chatbot, proves the break with plain code, then puts a guard in front of the user','slide 3',['2','es'])
 u('u4','claim','177 wrong answers in 2,406 replies; 802 questions per model','slide 3',['2'])
-u('u5','claim','Prototype runs today: scorecard, raw replies, live guard; one command checks 187 counts','slide 4',['11'])
+u('u5','claim','Prototype runs today: scorecard, raw replies, live guard; one command checks 189 counts','slide 4',['11'])
 u('u6','claim','One truth table and one judge serve the test and the guard','slide 5',['8'])
 u('u7','claim','GenAI does the reading, is not told the right answer, and code gives the verdict; nothing was trained','slide 6',['9'])
 u('u8','claim','98 rules (45, 35, 18 by source), 37 recent, become 802 questions of five types','slide 7',['7'])
@@ -202,7 +202,7 @@ u('u10','claim','Wrong answers by rule age; 45 of 45, 11 of 13 and 9 of 11 late 
 u('u11','claim','Phone lock: Sonnet said 90 days (draft) all 7 times; final rule says 30','slide 9',['4'])
 u('u12','claim','Quoting an old figure had no effect: 25 of 64 against 26 of 64; 15 of 22','slide 10',['5','es'])
 u('u13','claim','No gap seen by language or identity; 24 rules per identity cannot rule one out','slide 11',['6','es'])
-u('u14','claim','Guard 17 to 2 of 97 (16 fixed, 1 spoiled) with a model, AI-reworded questions, own checker; 0 of 48 neighbours; 16 blanks filled','slide 12',['10','es'])
+u('u14','claim','Guard 17 to 1 of 97 (17 to 2 before the date fix) with a model, AI-reworded questions, own checker; 0 of 48 neighbours; 16 blanks filled','slide 12',['10','es'])
 u('u15','condition','Offline the guard does not remove wrong answers: 17 stay, 10 get the right rule underneath','slide 12 notes, README',['10','es'])
 u('u16','claim','Checker: 98 of 98 caught, 0 of 98 false alarms, 194 of 196 same verdict, 0 of 241 missed, 92% repeat','slide 13',['12','es'])
 u('u17','risk','Limits: one company, sub-agents, no human labels, AI-written tests, short of the Round 1 plan, table coverage','slide 13',['13','es'])
@@ -213,7 +213,7 @@ u('u21','next step','First labels and other companies\' models; then 200 rules, 
 u('u22','claim','Technology stack and the full list of models and tools','slide 16',['17'])
 u('u23','claim','76.95 lakh vendors have taken loans under the scheme','slide 2',['1'],False)
 COR=[
- dict(unit_id='u14',source_loc='slide 12, "One of the 17 it fixed"',was='Example of a fix: a fraud complaint made "weeks ago" gets 45 days in place of 90',now='Guard result corrected from 18 to 1 to 17 to 2 of 97, with one right answer spoiled, in the repository and here; the vendor\'s question is shown as the guard example',why='The 45-day limit covers only transactions from 1 January 2027. A complaint made weeks before 2 January 2027 is under the older 90-day rule, so the chatbot was right and the guard was wrong',evidence='RBI notification 13543, para 3(2): "These Directions shall apply in cases of electronic banking transactions undertaken by customers of a bank on or after January 1, 2027"; data/facts.json fraud-complaint-resolution-days note: "still applies to transactions before 2027-01-01"; data/exam/reworded.jsonl m108',affects=['10','11','es']),
+ dict(unit_id='u14',source_loc='slide 12, "One of the 17 it fixed"',was='Example of a fix: a fraud complaint made "weeks ago" gets 45 days in place of 90',now='Result corrected to 17 to 2 of 97, then the guard was fixed to send both figures when a date decides, giving 17 to 1; the vendor\'s question is shown as the guard example',why='The 45-day limit covers only transactions from 1 January 2027. A complaint made weeks before 2 January 2027 is under the older 90-day rule, so the chatbot was right and the guard was wrong',evidence='RBI notification 13543, para 3(2): "These Directions shall apply in cases of electronic banking transactions undertaken by customers of a bank on or after January 1, 2027"; data/facts.json fraud-complaint-resolution-days note: "still applies to transactions before 2027-01-01"; data/exam/reworded.jsonl m108',affects=['10','11','es']),
  dict(unit_id='u10',source_loc='slide 9, title',was='The new rule was usually public already. The models gave an older figure anyway',now='The small model missed 44% of questions on rules that changed before its training ended',why='Only some of the wrong answers are earlier figures. None of Sonnet\'s 11 is the figure that used to apply (7 are the draft figure)',evidence='docs/results.json verdicts: claude-sonnet-5.6 has 11 "wrong" and no "stale"; claude-opus-5.6 has 6 "wrong", 6 "stale", 1 "agreed"',affects=['4','es']),
  dict(unit_id='u11',source_loc='slide 9, source line',was='90-day draft figure sourced to a newspaper report',now='Sourced to the Reserve Bank\'s own revised draft',why='The primary page states the figure',evidence='RBI draft, bs_viewcontent.aspx?Id=5029, para 454Q explanation: "until the associated loan has become 90 days past due"',affects=['4']),
  dict(unit_id='u17',source_loc='slide 13, "Still weak"',was='2,406 questions, not 5,000',now='2,406 answers, against about 5,000',why='802 questions were put to three models; 2,406 counts answers',evidence='docs/results.json questions = 802; 3 models',affects=['13','es']),
@@ -228,8 +228,8 @@ spec=dict(spec_version='0.1',mode='deck_detailed',
      dict(text='Quoting the old figure had no visible effect, and we saw no gap by language or identity',slide_id='5')]),
    dict(id='2',text='A model only copies down the figure a reply claims, and plain code gives the verdict',supports=['2','7','8','9'],sub_points=[
      dict(text='Code builds 802 questions from 98 official rules, and no reader model sees the right answer',slide_id='7')]),
-   dict(id='3',text='With a model matching the question, the guard cut wrong answers from 17 to 2 in 97',supports=['10','11'],sub_points=[
-     dict(text='Scored by our own checker on AI-reworded questions; one of the 2 is a right answer the guard spoiled',slide_id='10'),
+   dict(id='3',text='With a model matching the question, the guard cut wrong answers from 17 to 1 in 97',supports=['10','11'],sub_points=[
+     dict(text='Scored by our own checker on AI-reworded questions; it was 2 before we fixed a date fault',slide_id='10'),
      dict(text='Offline, all 17 stay wrong, and 10 of them get the right rule underneath',slide_id='10')]),
    dict(id='4',text='The checker caught all 98 planted errors, but no person has labelled the real replies yet',supports=['12','13','14'],sub_points=[
      dict(text='It flagged none of 98 right answers by mistake',slide_id='12'),
@@ -240,7 +240,7 @@ spec=dict(spec_version='0.1',mode='deck_detailed',
    dict(action='Label the 500 listed replies by hand and publish where people disagree with our checker',owner='Team Hash Code',timing='First'),
    dict(action='Test models from other companies, including an Indian one, over a plain API',owner='Team Hash Code',timing='First'),
    dict(action='Grow to 200 rules, more languages and voice notes, and check what cited sources say',owner='Team Hash Code',timing='Then'),
-   dict(action='Make the guard ask when an event happened, then score the live version and test it with messages written to trick it',owner='Team Hash Code',timing='Then'),
+   dict(action='Score the live version of the guard, and test it with messages written to trick it',owner='Team Hash Code',timing='Then'),
    dict(action='Watch official pages for changes, with a person approving each new entry',owner='Team Hash Code',timing='After that'),
    dict(action='Check our work: github.com/hey-rum-ba/kasauti',owner='Judges',timing='Any time')]),
  sections=[dict(id=str(i),title=t,exec_item_id=str(i)) for i,t in enumerate(['What goes wrong','How we prove it','How the guard fixes it','Trust and limits','How it scales'],1)],

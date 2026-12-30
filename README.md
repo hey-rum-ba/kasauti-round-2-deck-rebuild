@@ -15,7 +15,7 @@ The deck for GHCI 27 Hackathon, Round 2, Problem Statement 3, by Team Hash Code.
 
 ## Rebuild
 
-You need the Kasauti repository next to this one (built against commit `901d16a`), the hire-your-mck skill, LibreOffice, and:
+You need the Kasauti repository next to this one (built against commit `8bbad21`), the hire-your-mck skill, LibreOffice, and:
 
 ```bash
 pip install python-pptx openpyxl jsonschema pillow pymupdf
@@ -27,6 +27,6 @@ KASAUTI_REPO=../kasauti bash go.sh
 
 Slide images and the PDF go to `out/`, which is not saved here.
 
-## Known problem
+## The guard result
 
-The guard does not ask when something happened, so it can send a new rule to someone whose case falls under the old one. It did this once in 97 questions (`m108`). The result is now 17 to 2 of 97, corrected from 18 to 1 here and in the Kasauti repository. Slides 3, 8 and 12 say so.
+We first reported 18 to 1. One fix was wrong: the guard sent a new rule to someone whose case fell under the old one (`m108`). Counted properly that was 17 to 2 of 97. The guard now sends both figures, with their dates, when a rule covers only later events, and the result is 17 to 1. The fix came from this same test, so the last step is not independent evidence. Slides 3, 8 and 12 say so.
