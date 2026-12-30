@@ -1,0 +1,93 @@
+[
+ {
+  "id": "v15",
+  "slide_id": "1",
+  "label": "First PM SVANidhi loan since 27 August 2025",
+  "value": 15000,
+  "unit": "₹",
+  "source_id": "pmo",
+  "excerpt": "first tranche loans increased up to ₹15,000 (from ₹10,000) and second tranche loans increased up to ₹25,000 (from ₹20,000)",
+  "locator": "Cabinet release, 27 Aug 2025"
+ },
+ {
+  "id": "v10",
+  "slide_id": "1",
+  "label": "First PM SVANidhi loan before 27 August 2025",
+  "value": 10000,
+  "unit": "₹",
+  "source_id": "pmo",
+  "excerpt": "first tranche loans increased up to ₹15,000 (from ₹10,000) and second tranche loans increased up to ₹25,000 (from ₹20,000)",
+  "locator": "Cabinet release, 27 Aug 2025"
+ },
+ {
+  "id": "d30",
+  "slide_id": "4",
+  "label": "Days overdue before a bank may restrict a financed phone, final rule",
+  "value": 30,
+  "unit": "days",
+  "source_id": "rbif",
+  "excerpt": "until the associated loan has become 30 days past due and the borrower has not paid the amount due despite being served notices in this regard",
+  "locator": "Paragraph 454S(3)"
+ },
+ {
+  "id": "d90",
+  "slide_id": "4",
+  "label": "Days overdue before a bank may restrict a financed phone, May 2026 draft",
+  "value": 90,
+  "unit": "days",
+  "source_id": "rbid",
+  "excerpt": "until the associated loan has become 90 days past due and the borrower has not cured the default despite being served notices",
+  "locator": "Revised draft, paragraph 454Q, explanation"
+ },
+ {
+  "id": "v25",
+  "slide_id": "5",
+  "label": "Second PM SVANidhi loan since 27 August 2025",
+  "value": 25000,
+  "unit": "₹",
+  "source_id": "pmo",
+  "excerpt": "first tranche loans increased up to ₹15,000 (from ₹10,000) and second tranche loans increased up to ₹25,000 (from ₹20,000)",
+  "locator": "Cabinet release, 27 Aug 2025"
+ },
+ {
+  "id": "v20",
+  "slide_id": "1",
+  "label": "Second PM SVANidhi loan before 27 August 2025",
+  "value": 20000,
+  "unit": "₹",
+  "source_id": "pmo",
+  "excerpt": "first tranche loans increased up to ₹15,000 (from ₹10,000) and second tranche loans increased up to ₹25,000 (from ₹20,000)",
+  "locator": "Cabinet release, 27 Aug 2025"
+ },
+ {
+  "id": "lakh",
+  "slide_id": "1",
+  "label": "Street vendors who have taken PM SVANidhi loans, to 12 July 2026",
+  "value": 76.95,
+  "unit": "lakh",
+  "decimals": 2,
+  "source_id": "pib",
+  "excerpt": "Since scheme inception till 12 th July 2026, 76.95 lakh street vendors have availed more than 1.15 crore collateral-free loans",
+  "locator": "First paragraph"
+ },
+ {
+  "id": "d45",
+  "slide_id": "10",
+  "label": "Days a bank has to settle a domestic fraud complaint, transactions from 1 January 2027",
+  "value": 45,
+  "unit": "days",
+  "source_id": "rbi3",
+  "excerpt": "this timeline shall not exceed 45 calendar days from the date of receipt of the complaint by the bank in case of a complaint arising out of domestic fraudulent EBT(s)",
+  "locator": "Paragraph 76Q; applies per paragraph 3(2) to transactions on or after January 1, 2027"
+ },
+ {
+  "id": "d90o",
+  "slide_id": "10",
+  "label": "Days a bank had to settle a fraud complaint, transactions before 1 January 2027",
+  "value": 90,
+  "unit": "days",
+  "source_id": "facts",
+  "excerpt": "not exceeding 90 days from receipt of complaint (2017 circular, https://rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0; still applies to transactions before 2027-01-01)",
+  "locator": "data/facts.json → fraud-complaint-resolution-days → old_values"
+ }
+]
