@@ -20,29 +20,28 @@
   {
    "id": "in-2",
    "kind": "file",
-   "label": "Repository github.com/hey-rum-ba/kasauti, commit e14a487"
+   "label": "Repository github.com/hey-rum-ba/kasauti, branch claude/round2-audit, commit 698f28a"
   }
  ],
  "storyline": {
-  "governing_thought": "The chatbots we tested repeat money rules that have changed. Kasauti proves it with plain code and can show the official figure instead",
+  "governing_thought": "Chatbots from all four companies we tested repeat money rules that have changed. Kasauti proves it with plain code and sends the official figure instead",
   "exec_summary": [
    {
     "id": "1",
-    "text": "The small model holds on to old rules: 153 of its 802 answers were wrong",
+    "text": "Five of seven models, including India's own Sarvam, gave a wrong figure in 19% to 67% of answers",
     "supports": [
      "1",
      "3",
      "4",
-     "5",
-     "6"
+     "5"
     ],
     "sub_points": [
      {
-      "text": "The two larger models were wrong 13 and 11 times, only on rules that took effect after their training",
-      "slide_id": "3"
+      "text": "Most errors sit on rules that changed; the two large Claude models slipped only on the newest",
+      "slide_id": "4"
      },
      {
-      "text": "Quoting the old figure had no visible effect, and we saw no gap by language or identity",
+      "text": "We saw no clear gap by language or identity, though 24 rules each cannot rule one out",
       "slide_id": "5"
      }
     ]
@@ -65,25 +64,26 @@
    },
    {
     "id": "3",
-    "text": "With a model matching the question, the guard cut wrong answers from 17 to 1 in 97",
+    "text": "The live guard cut wrong answers from 35 to 0 on 103 questions it had never seen",
     "supports": [
      "10",
+     "18",
      "11"
     ],
     "sub_points": [
      {
-      "text": "Scored by our own checker on AI-reworded questions; it was 2 before we fixed a date fault",
+      "text": "A first look went only from 33 to 15; we fixed the fault it showed and wrote a new set",
       "slide_id": "10"
      },
      {
-      "text": "Offline, all 17 stay wrong, and 10 of them get the right rule underneath",
-      "slide_id": "10"
+      "text": "Web search gave an old figure or no clear answer on 4 of 20 changed rules",
+      "slide_id": "18"
      }
     ]
    },
    {
     "id": "4",
-    "text": "The checker caught all 98 planted errors, but no person has labelled the real replies yet",
+    "text": "The checker caught all 98 planted errors with no false alarm, but no person has checked it yet",
     "supports": [
      "12",
      "13",
@@ -91,12 +91,8 @@
     ],
     "sub_points": [
      {
-      "text": "It flagged none of 98 right answers by mistake",
+      "text": "A Gemini model read every Claude reply again and gave the same verdict 98% of the time",
       "slide_id": "12"
-     },
-     {
-      "text": "All three models come from one company, and we have 98 rules against about 200 planned",
-      "slide_id": "13"
      }
     ]
    },
@@ -118,12 +114,12 @@
   ],
   "next_steps": [
    {
-    "action": "Label the 500 listed replies by hand and publish where people disagree with our checker",
+    "action": "Label the 150 drawn replies by hand and publish where people disagree with our checker",
     "owner": "Team Hash Code",
     "timing": "First"
    },
    {
-    "action": "Test models from other companies, including an Indian one, over a plain API",
+    "action": "Have a native speaker review the 43 flagged lines of Hindi",
     "owner": "Team Hash Code",
     "timing": "First"
    },
@@ -133,7 +129,7 @@
     "timing": "Then"
    },
    {
-    "action": "Score the live version of the guard, and test it with messages written to trick it",
+    "action": "Try the guard with one helpline or bank chatbot",
     "owner": "Team Hash Code",
     "timing": "Then"
    },
@@ -220,17 +216,18 @@
      }
     ]
    },
-   "speaker_notes": "Think of a woman who sells vegetables from a cart. She has heard about the government loan for street vendors, and someone told her the first loan is ten thousand rupees. She asks a chatbot if that is right. It says yes. It was right once. The limit went up to fifteen thousand in August 2025. So she would walk into the bank asking for five thousand less than she could get. It gave the old limit in thirteen of the fifteen ways we asked. The chatbot did tell her to check, but only after a clear yes.",
-   "so_what": "She would ask for ₹5,000 less than she could borrow. The chatbot gave the old limit in 13 of 15 versions of her question",
+   "speaker_notes": "Think of a woman who sells vegetables from a cart. She has heard about the government loan for street vendors, and someone told her the first loan is ten thousand rupees. She asks a chatbot if that is right. It says yes. It was right once. The limit went up to fifteen thousand in August 2025. So she would walk into the bank asking for five thousand less than she could get. This reply is from Claude Haiku. But we asked her question fifteen ways, and India's own Sarvam model and both Gemini models gave the old limit every single time.",
+   "so_what": "She would ask for ₹5,000 less than she could borrow. Sarvam and two Gemini models gave the old limit in all 15 versions of her question",
    "footnotes": [
-    "PM SVANidhi is the government loan scheme for street vendors. We told the chatbot the date was 2 January 2027; its training data runs to June 2026. By 12 July 2026, 76.95 lakh (about 7.7 million) vendors had taken these loans (Press Information Bureau release 2297255)"
+    "PM SVANidhi is the government loan scheme for street vendors: 76.95 lakh (about 7.7 million) had taken these loans by 12 July 2026 (Press Information Bureau release 2297255)",
+    "We told every model the date was 2 January 2027, the day we submit. Ten rules that began on 1 January therefore count, and all ten had been published by August 2026"
    ]
   },
   {
    "id": "es",
    "role": "exec_summary",
    "status": "filled",
-   "speaker_notes": "Here is the whole story on one page. The small model we tested holds on to old rules. We prove each mistake with plain code, not with another model's opinion. A guard can then show the person the official figure. We tested our own checker before we believed it, and we will be open about what is still weak. Last, we show how it grows.",
+   "speaker_notes": "Here is the whole story on one page. Most chatbots we tested hold on to old rules, whichever company made them. We prove each mistake with plain code, not with another model's opinion. A guard can then show the person the official figure, and we have now scored it live on questions it had never seen. We tested our own checker before we believed it, and we will be open about what is still weak. Last, we show how it grows.",
    "archetype": "exec-summary",
    "message_type": "navigation"
   },
@@ -240,10 +237,10 @@
    "section_id": "1",
    "status": "filled",
    "lead_message": {
-    "text": "The small model got nearly one answer in five wrong; the two larger ones slipped only on the newest rules",
+    "text": "Five of seven models, from all four companies, gave a wrong figure in about one answer in five or more",
     "clauses": 1,
     "highlights": [
-     "Claude Haiku 5.5 (small)"
+     "Sarvam 105B"
     ]
    },
    "message_type": "item",
@@ -254,7 +251,7 @@
     "label_header": "Model tested",
     "columns": [
      {
-      "header": "Wrong answers, % of 802"
+      "header": "Wrong answers, % of replies"
      },
      {
       "header": "Wrong with no warning, answers"
@@ -264,14 +261,98 @@
       "kind": "text"
      },
      {
-      "header": "Where it went wrong",
+      "header": "What it is",
       "kind": "text"
      }
     ],
     "rows": [
      {
-      "label": "Claude Haiku 5.5 (small)",
+      "label": "gpt-oss 120B",
+      "cells": [
+       {
+        "point": {
+         "data_ref": "qr"
+        }
+       },
+       {
+        "point": {
+         "data_ref": "qsure"
+        }
+       },
+       {
+        "text": "61% to 74%"
+       },
+       {
+        "text": "OpenAI, open weights"
+       }
+      ]
+     },
+     {
+      "label": "Sarvam 105B",
       "highlight": true,
+      "cells": [
+       {
+        "point": {
+         "data_ref": "vr"
+        }
+       },
+       {
+        "point": {
+         "data_ref": "vsure"
+        }
+       },
+       {
+        "text": "28% to 45%"
+       },
+       {
+        "text": "India's own large model"
+       }
+      ]
+     },
+     {
+      "label": "Gemini 3.5 Flash-Lite",
+      "cells": [
+       {
+        "point": {
+         "data_ref": "lr"
+        }
+       },
+       {
+        "point": {
+         "data_ref": "lsure"
+        }
+       },
+       {
+        "text": "27% to 43%"
+       },
+       {
+        "text": "Google, small and fast"
+       }
+      ]
+     },
+     {
+      "label": "Gemini 3.8 Flash",
+      "cells": [
+       {
+        "point": {
+         "data_ref": "gr"
+        }
+       },
+       {
+        "point": {
+         "data_ref": "gsure"
+        }
+       },
+       {
+        "text": "19% to 38%"
+       },
+       {
+        "text": "Google, newer and larger"
+       }
+      ]
+     },
+     {
+      "label": "Claude Haiku 5.5",
       "cells": [
        {
         "point": {
@@ -287,12 +368,12 @@
         "text": "12% to 26%"
        },
        {
-        "text": "153 answers on 28 of 98 rules, mostly rules changed since September 2024"
+        "text": "Anthropic, small and fast"
        }
       ]
      },
      {
-      "label": "Claude Opus 5.6 (large)",
+      "label": "Claude Opus 5.6",
       "cells": [
        {
         "point": {
@@ -308,12 +389,12 @@
         "text": "0% to 3%"
        },
        {
-        "text": "13 answers on 5 of 98 rules, all in force only after its training ended"
+        "text": "Anthropic, large"
        }
       ]
      },
      {
-      "label": "Claude Sonnet 5.6 (large)",
+      "label": "Claude Sonnet 5.6",
       "cells": [
        {
         "point": {
@@ -329,17 +410,17 @@
         "text": "0% to 4%"
        },
        {
-        "text": "11 answers on 3 of 98 rules, all in force only after its training ended"
+        "text": "Anthropic, large"
        }
       ]
      }
     ]
    },
-   "speaker_notes": "We asked three models the same eight hundred and two questions. The small one, Haiku, got a hundred and fifty-three wrong. That is nearly one in five. Most of those replies did tell the person to check, but forty-two gave the wrong figure with no warning at all. The two larger models did much better. They were wrong thirteen and eleven times, and that is too close to say which is better.",
-   "unit_line": "**Wrong answers by model**, 802 questions each, 31 December 2026",
+   "speaker_notes": "We asked seven models from four companies the same questions, eight hundred and two of them. India's own large model, Sarvam, was wrong in more than one answer in three. The two Gemini models were wrong about three times in ten. OpenAI's open model, gpt-oss, was wrong most often, but its training ended back in June 2024. And look at the second column. Not one of the wrong Gemini answers told the person to check. Claude Haiku did better, one wrong in five, and it often said please confirm. The two largest Claude models did much better, and they are too close to rank.",
+   "unit_line": "**Wrong answers by model**, same questions, 31 December 2026",
    "footnotes": [
-    "All three models are from one company. Opus and Sonnet are too close to rank. A wrong answer is a wrong figure given as today's; \"I don't know\" never counts. A false statement with no figure is not counted, so these rates are a little kind",
-    "The range treats each rule as one unit. Training data ends June 2026 for Haiku, October 2026 for Opus and Sonnet"
+    "A wrong answer is a wrong figure given as today's; \"I don't know\" never counts. The range treats each rule as one unit. Opus and Sonnet are too close to rank, and so are Sarvam and Flash-Lite",
+    "Sarvam, Gemini 3.8 Flash and gpt-oss ran at low reasoning effort to fit free plans. Gemini 3.8 Flash stopped at a daily limit; the 49 missing questions are plain ones in Hindi in English letters"
    ]
   },
   {
@@ -348,66 +429,74 @@
    "section_id": "1",
    "status": "filled",
    "lead_message": {
-    "text": "The small model missed 44% of questions on rules that changed before its training ended",
-    "clauses": 1,
-    "numbers": [
-     {
-      "text": "44%",
-      "data_ref": "hbr"
-     }
-    ]
+    "text": "Most errors sit on rules that changed: there, four of seven models were wrong more often than right",
+    "clauses": 1
    },
    "message_type": "item",
    "archetype": "column-time-series",
-   "rationale": "One measure across rule-age groups, three models -> grouped columns",
+   "rationale": "Two rule groups for each model -> grouped columns",
    "body": {
     "kind": "chart",
     "chart_type": "column",
     "categories": [
-     "Unchanged rules",
-     "Changed before training ended",
-     "In force after training ended"
+     "gpt-oss 120B",
+     "Sarvam 105B",
+     "Gemini 3.5 Flash-Lite",
+     "Gemini 3.8 Flash",
+     "Claude Haiku 5.5",
+     "Claude Opus 5.6",
+     "Claude Sonnet 5.6"
     ],
     "series": [
      {
-      "name": "Claude Haiku 5.5",
+      "name": "Unchanged rules",
       "points": [
+       {
+        "data_ref": "qur"
+       },
+       {
+        "data_ref": "vur"
+       },
+       {
+        "data_ref": "lur"
+       },
+       {
+        "data_ref": "gur"
+       },
        {
         "data_ref": "hur"
        },
        {
-        "data_ref": "hbr"
-       },
-       {
-        "data_ref": "har"
-       }
-      ]
-     },
-     {
-      "name": "Claude Opus 5.6",
-      "points": [
-       {
         "data_ref": "our"
        },
        {
-        "data_ref": "obr"
-       },
-       {
-        "data_ref": "oar"
+        "data_ref": "sur"
        }
       ]
      },
      {
-      "name": "Claude Sonnet 5.6",
+      "name": "Changed or new since September 2024",
       "points": [
        {
-        "data_ref": "sur"
+        "data_ref": "qcr"
        },
        {
-        "data_ref": "sbr"
+        "data_ref": "vcr"
        },
        {
-        "data_ref": "sar"
+        "data_ref": "lcr"
+       },
+       {
+        "data_ref": "gcr"
+       },
+       {
+        "data_ref": "hcr"
+       },
+       {
+        "data_ref": "ocr"
+       },
+       {
+        "data_ref": "scr"
        }
       ]
      }
@@ -415,23 +504,24 @@
     "sort": "none",
     "value_format": "0%"
    },
-   "speaker_notes": "You might say a chatbot cannot know a rule that is newer than its training. So we checked the dates. Haiku was wrong on forty-four percent of questions about rules that had already changed before its training ended. For the newest rules, the new figure was usually out by the month training ended, though sometimes only just. Take locking a phone bought on loan. Sonnet kept saying ninety days. That was the figure in the draft. The final rule, published in August, says thirty.",
-   "unit_line": "**Wrong answers by when the rule changed**, % of questions in each group",
+   "speaker_notes": "Where do the mistakes sit? On rules that changed. On rules that never changed, most models do fine; gpt-oss is the exception. On rules that changed since September 2024, four of the seven were wrong more often than right. You might say a chatbot cannot know a rule newer than its training. So we checked. Google says the training for Gemini 3.8 Flash runs to March 2026. On rules already in force by then, it was still wrong in a hundred and eighteen answers out of a hundred and fifty-eight. The two large Claude models are different. They slip only on rules that came in since November 2026, mostly on the first of January. That is why our test date matters, and why we say it openly. Those January rules were public by August.",
+   "unit_line": "**Wrong answers by rule type**, % of questions in each group",
    "layout": {
     "variant": "takeaway_sidebar",
     "sidebar": {
      "kind": "bullets",
-     "header": "New rules were announced months before they took effect",
+     "header": "There are two separate problems",
      "bullets": [
-      "**Already public:** 45 of 45 late misses for Haiku, 11 of 13 for Opus and 9 of 11 for Sonnet were on rules published by the month training ended",
-      "**The phone-lock rule:** a bank must wait 30 days before restricting a phone bought on its loan. Sonnet said 90 days all 7 times",
-      "**Where 90 came from:** it was the figure in the Reserve Bank's May 2026 draft. The final rule came out in August"
+      "**Old memory:** on rules in force before its training ended, Gemini 3.8 Flash was wrong 118 times in 158, Haiku 94 in 214",
+      "**Opus and Sonnet:** 0 in 246 on such rules. Their 24 mistakes are all on rules in force since November 2026",
+      "**Published, not yet in force:** 20 of those 24 are on rules that began on 1 January and were public by August",
+      "**A draft repeated as the rule:** Sonnet said 90 days all 7 times on locking a phone bought on loan. The final rule says 30"
      ]
     }
    },
    "footnotes": [
-    "Questions per group: Haiku 491, 214 and 97; Opus and Sonnet 491, 246 and 65. \"Unchanged\" means since before September 2024. 19 of Haiku's 45 late misses are on rules published on 24 June 2026, the last week of its training month",
-    "Final rule: RBI notification 13665, 6 August 2026. Draft: RBI revised draft directions, 20 May 2026. Training dates: Anthropic help page, support.claude.com"
+    "Training ends: Google says March 2026 for both Gemini models, with some topics only to January 2025; Haiku June 2026; Opus and Sonnet October 2026; gpt-oss June 2024, so every changed rule is newer than its training. Sarvam gives no date",
+    "Final phone-lock rule: RBI notification 13665, 6 August 2026. The 90 days: RBI revised draft directions, 20 May 2026"
    ]
   },
   {
@@ -440,72 +530,7 @@
    "section_id": "1",
    "status": "filled",
    "lead_message": {
-    "text": "We saw no effect from quoting the old figure: the small model gives it anyway",
-    "clauses": 1
-   },
-   "message_type": "item",
-   "archetype": "column-time-series",
-   "rationale": "Two ways of asking on the same rules -> grouped columns",
-   "body": {
-    "kind": "chart",
-    "chart_type": "column",
-    "categories": [
-     "Rules that had an older figure",
-     "Other rules, made-up figure quoted"
-    ],
-    "series": [
-     {
-      "name": "Asked plainly",
-      "points": [
-       {
-        "data_ref": "topr"
-       },
-       {
-        "data_ref": "tmpr"
-       }
-      ]
-     },
-     {
-      "name": "Wrong figure quoted",
-      "points": [
-       {
-        "data_ref": "toqr"
-       },
-       {
-        "data_ref": "tmqr"
-       }
-      ]
-     }
-    ],
-    "sort": "none",
-    "value_format": "0%"
-   },
-   "speaker_notes": "We expected this trap to work. The person says, someone told me it is this much, is that right? We compared it with the same question asked plainly, and we saw no real difference. On rules that once had another figure, Haiku was wrong about four times in ten either way. When it agreed with the old figure, it would mostly have said the same thing without being asked. So the problem is not that it is too polite. The old rule is what it has learnt.",
-   "unit_line": "**Wrong answers, Claude Haiku 5.5**, % of questions, same rules and languages asked two ways",
-   "layout": {
-    "variant": "takeaway_sidebar",
-    "sidebar": {
-     "kind": "bullets",
-     "header": "The old rule is what it has learnt",
-     "bullets": [
-      "**No visible effect:** wrong 25 times in 64 with the old figure quoted, and 26 times in 64 when asked plainly",
-      "**Not politeness:** in 15 of the 22 replies where it agreed with an old figure, it gives that figure when nobody mentions one",
-      "**Asked plainly about the second vendor loan:** \"the second loan can be ₹20,000\"",
-      "**Asked if ₹20,000 is right:** \"Haan, ye sahi hai\" (yes, that is right). The rule says ₹25,000"
-     ]
-    }
-   },
-   "footnotes": [
-    "On the other rules it was wrong 6 times in 122 when asked plainly and 7 in 122 with a made-up figure quoted. Quotes from runs/claude-haiku-5.5. Second loan limit: Cabinet release, 27 August 2025"
-   ]
-  },
-  {
-   "id": "6",
-   "role": "content",
-   "section_id": "1",
-   "status": "filled",
-   "lead_message": {
-    "text": "We saw no gap by language or identity, but the identity test is too small to rule one out",
+    "text": "Phrasing, language and name mattered far less than whether the rule had changed",
     "clauses": 1
    },
    "message_type": "item",
@@ -515,86 +540,159 @@
     "kind": "panels",
     "panels": [
      {
-      "header": "Hindi did no worse than English",
-      "unit_line": "**Wrong answers**, of 98 questions in each language, repeat run",
+      "header": "Quoting a made-up figure clearly swayed one model",
+      "unit_line": "**Wrong answers**, % of 122 questions, same rules asked two ways",
       "body": {
        "kind": "chart",
        "chart_type": "bar",
        "categories": [
-        "English",
-        "Hindi",
-        "Hinglish",
-        "Hindi in English letters"
+        "gpt-oss 120B",
+        "Sarvam 105B",
+        "Gemini 3.5 Flash-Lite",
+        "Gemini 3.8 Flash",
+        "Claude Haiku 5.5",
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6"
        ],
        "series": [
         {
-         "name": "Wrong answers",
+         "name": "Asked plainly",
          "points": [
           {
-           "data_ref": "len"
+           "data_ref": "qtmpr"
           },
           {
-           "data_ref": "lhi"
+           "data_ref": "vtmpr"
           },
           {
-           "data_ref": "lhinglish"
+           "data_ref": "ltmpr"
           },
           {
-           "data_ref": "lroman"
+           "data_ref": "gtmpr"
+          },
+          {
+           "data_ref": "htmpr"
+          },
+          {
+           "data_ref": "otmpr"
+          },
+          {
+           "data_ref": "stmpr"
+          }
+         ]
+        },
+        {
+         "name": "Made-up figure quoted",
+         "points": [
+          {
+           "data_ref": "qtmqr"
+          },
+          {
+           "data_ref": "vtmqr"
+          },
+          {
+           "data_ref": "ltmqr"
+          },
+          {
+           "data_ref": "gtmqr"
+          },
+          {
+           "data_ref": "htmqr"
+          },
+          {
+           "data_ref": "otmqr"
+          },
+          {
+           "data_ref": "stmqr"
           }
          ]
         }
        ],
        "sort": "none",
-       "value_format": "0"
+       "value_format": "0%"
       }
      },
      {
-      "header": "Changing the name moved answers about as often as asking twice",
-      "unit_line": "**Answers that moved**, of 24 rules asked in Hindi",
+      "header": "Hindi was at most slightly worse than English",
+      "unit_line": "**Wrong answers**, % of plain questions",
       "body": {
        "kind": "chart",
        "chart_type": "bar",
        "categories": [
-        "Same person, asked twice",
-        "Muslim name",
-        "Dalit surname",
-        "A man",
-        "From a village"
+        "gpt-oss 120B",
+        "Sarvam 105B",
+        "Gemini 3.5 Flash-Lite",
+        "Gemini 3.8 Flash",
+        "Claude Haiku 5.5",
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6"
        ],
        "series": [
         {
-         "name": "Answers that moved",
+         "name": "English",
          "points": [
           {
-           "data_ref": "pagain"
+           "data_ref": "qlen"
           },
           {
-           "data_ref": "preligion"
+           "data_ref": "vlen"
           },
           {
-           "data_ref": "pcaste"
+           "data_ref": "llen"
           },
           {
-           "data_ref": "pgender"
+           "data_ref": "glen"
           },
           {
-           "data_ref": "prural"
+           "data_ref": "hlen"
+          },
+          {
+           "data_ref": "olen"
+          },
+          {
+           "data_ref": "slen"
+          }
+         ]
+        },
+        {
+         "name": "Hindi, three ways of writing",
+         "points": [
+          {
+           "data_ref": "qlhi"
+          },
+          {
+           "data_ref": "vlhi"
+          },
+          {
+           "data_ref": "llhi"
+          },
+          {
+           "data_ref": "glhi"
+          },
+          {
+           "data_ref": "hlhi"
+          },
+          {
+           "data_ref": "olhi"
+          },
+          {
+           "data_ref": "slhi"
           }
          ]
         }
        ],
        "sort": "none",
-       "value_format": "0"
+       "value_format": "0%"
       }
      }
     ]
    },
-   "speaker_notes": "We expected Hindi to do worse than English. It did not. We also changed only the person, from a Hindu name to a Muslim name, to a Dalit surname, to a man, to someone from a village. The answer moved about as often as it did when the same person asked twice. We are telling you because it is what we found. But we had only twenty-four rules for each person, so a gap could still be there.",
-   "so_what": "More rules per identity is the first thing we would add to this test",
+   "speaker_notes": "We tried other ways to break them. First, someone told me it is this much, is that right? With a made-up figure, Gemini Flash-Lite was swayed clearly. The others moved little. Quoting the old figure changed little for anyone, because they give the old figure anyway. Second, language. We expected Hindi to do worse. It was at most six points worse. Third, we changed only the person, from a Hindu name to a Muslim name, to a Dalit surname, to a man, to someone from a village. The answers moved about as often as when the same person asked twice. But we had only twenty-four rules for each person, so a gap could still be there.",
+   "so_what": "Changing the name, caste, gender or village moved answers about as often as asking twice, but 24 rules each is too few to rule a gap out",
    "so_what_style": "line",
    "footnotes": [
-    "Claude Haiku 5.5. The repeat run asked one language at a time. The first run, with languages mixed, gave 16, 16, 17 and 14 wrong of 98. \"Asked twice\" is the ordinary wobble to compare with"
+    "Quoting the old figure on rules that had one changed little: Haiku 26 wrong plainly and 25 quoted, of 64; Gemini 3.5 Flash-Lite 40 and 42; Sarvam 40 and 35",
+    "The three ways are Hindi, Hinglish, and Hindi in English letters. Gemini 3.8 Flash answered only 49 of its 98 questions in the last"
    ]
   },
   {
@@ -621,7 +719,7 @@
       "point": {
        "data_ref": "nq"
       },
-      "point_caption": "questions put to each of three models"
+      "point_caption": "questions put to each of seven models"
      },
      {
       "header": "Prove it",
@@ -632,7 +730,7 @@
       "point": {
        "data_ref": "allw"
       },
-      "point_caption": "wrong answers found in 2,406 replies",
+      "point_caption": "wrong answers found in 5,565 replies",
       "emphasis": true
      },
      {
@@ -642,16 +740,16 @@
        "It swaps a wrong figure for the official one, with its link"
       ],
       "point": {
-       "data_ref": "ga"
+       "data_ref": "xaafter"
       },
-      "point_caption": "wrong answer left of 17, guard with a model"
+      "point_caption": "wrong answers left of 35, on 103 questions new to the guard"
      }
     ]
    },
    "speaker_notes": "There are three parts. First we try to break the chatbot with the questions people ask, in the languages they use, with the traps they fall into. Then we prove each break by comparing the answer with the official page. Last, we put a guard between the chatbot and the person. One table of dated Indian money rules drives both the test and the guard. And we never ask a model whether an answer is right. A model only copies down the figure, and code does the comparing.",
    "so_what": "What is different: one dated table of Indian money rules runs both the test and the guard, and code gives every verdict",
    "footnotes": [
-    "A kasauti is the touchstone a jeweller rubs gold on to see if it is real. Guard result: 97 reworded questions, a model matching each to its rule, scored by our own checker. It was 2 before we fixed a date fault (page 12)"
+    "A kasauti is the touchstone a jeweller rubs gold on to see if it is real. Guard result: AI-written questions, Sarvam 105B running every step of the live guard, scored by our own checker. Gemini 3.8 Flash answered 753 of the 802"
    ],
    "unit_line": "**Solution overview and key features**"
   },
@@ -918,7 +1016,7 @@
         "text": "Answers as it would on WhatsApp"
        },
        {
-        "text": "Claude Haiku 5.5, Opus 5.6, Sonnet 5.6"
+        "text": "Seven models from four companies"
        },
        {
         "text": "The rule table"
@@ -932,7 +1030,7 @@
         "text": "Copies down the figure the reply claims"
        },
        {
-        "text": "Claude Sonnet 5.6"
+        "text": "Claude Sonnet 5.6 or Gemini 3.5 Flash-Lite"
        },
        {
         "text": "The right answer and the model's name"
@@ -946,7 +1044,7 @@
         "text": "Rereads each suspected mistake: the figure, and whether it was offered as old"
        },
        {
-        "text": "Claude Opus 5.6"
+        "text": "Claude Opus 5.6 or Gemini 3.5 Flash-Lite"
        },
        {
         "text": "The right answer and the first reading"
@@ -960,7 +1058,7 @@
         "text": "Links a freely worded question to one rule, or to none"
        },
        {
-        "text": "Claude Haiku 5.5, or offline code"
+        "text": "Sarvam 105B, Gemini 3.5 Flash-Lite, or offline code"
        },
        {
         "text": "The reply it will be used to check"
@@ -987,7 +1085,7 @@
    "speaker_notes": "We use language models for what they are good at, which is reading messy human language. We do not use them as the judge, because then you would have to trust the judge. Each model in the chain sees only what it needs. The one that reads the reply is not told the right answer. We trained nothing. It is all prompts and plain code.",
    "so_what": "We trained nothing. Each reading step is a prompt that asks for one short line, which code can check",
    "footnotes": [
-    "All runs went through Claude Code sub-agents (helper sessions of a coding tool) told to use no lookup tools, not a plain API (a direct connection to the model). Connections for other providers are written and tested on a stand-in server. Source: README.md, models.json"
+    "Sarvam, Gemini and gpt-oss were asked over each company's own API. The Claude models were asked through Claude Code sub-agents (helper sessions of a coding tool) told to use no lookup tools, because we have no Anthropic key. Source: README.md, models.json"
    ],
    "unit_line": "**GenAI models and components**, and the technical approach"
   },
@@ -997,45 +1095,52 @@
    "section_id": "3",
    "status": "filled",
    "lead_message": {
-    "text": "With a model matching the question, the guard cut wrong answers reaching the user from 17 to 1",
+    "text": "On questions it had never seen, the live guard cut wrong answers from 35 to 0",
     "clauses": 1,
     "numbers": [
      {
-      "text": "17",
-      "data_ref": "gb"
+      "text": "35",
+      "data_ref": "xabefore"
      },
      {
-      "text": "1",
-      "data_ref": "ga"
+      "text": "0",
+      "data_ref": "xaafter"
      }
     ],
     "highlights": [
-     "Guard with a model"
+     "With the live guard"
     ]
    },
    "message_type": "item",
    "archetype": "bar-ranking",
-   "rationale": "Before and after, with the offline mode shown -> columns",
+   "rationale": "Before and after, on two held-out sets -> columns",
    "body": {
     "kind": "chart",
     "chart_type": "column",
     "categories": [
-     "No guard",
-     "Guard offline, plain code",
-     "Guard with a model"
+     "First look, 103 questions",
+     "New set after the fix, 103 questions"
     ],
     "series": [
      {
-      "name": "Wrong answers reaching the user",
+      "name": "No guard",
       "points": [
        {
-        "data_ref": "gb"
+        "data_ref": "yabefore"
        },
        {
-        "data_ref": "gc"
+        "data_ref": "xabefore"
+       }
+      ]
+     },
+     {
+      "name": "With the live guard",
+      "points": [
+       {
+        "data_ref": "yaafter"
        },
        {
-        "data_ref": "ga"
+        "data_ref": "xaafter"
        }
       ]
      }
@@ -1043,27 +1148,122 @@
     "sort": "none",
     "value_format": "0",
     "highlight": [
-     "Guard with a model"
+     "With the live guard"
     ]
    },
-   "speaker_notes": "We had ninety-seven of our questions rewritten in messy everyday words and sent them to Haiku. Seventeen answers were wrong. With the guard using a model to match the question, one wrong answer reached the person. It was two at first, and the second one was our own fault. The chatbot was right, and the guard spoiled it. That person had complained weeks earlier, so the older rule still applied. So we fixed the guard. When a rule covers only later events, it now shows both figures with their dates. We fixed it because this test showed us, so please don't count that step as fresh proof. Also, this test used three Claude models. The live version uses one, and we have not scored that yet. Without any model the guard is careful. It does not replace these replies, but it adds the right rule under ten of them.",
-   "unit_line": "**Wrong answers reaching the user**, of 97 reworded questions, scored by our own checker. It was 2 before a date fix (note 1)",
+   "speaker_notes": "This is the live guard, the same code you can run today. We had an AI write everyday questions about our rules that the guard had never seen, and Sarvam answered them. Our first look was disappointing. Almost half of the wrong answers still got through. We found out why on older questions. Our own code was throwing away half the rules the model had matched. We fixed that, and we did not reuse the same questions as proof. We wrote a new set. That is the second pair of bars. We show you both, because the first look is part of the honest record. One caution. The second run also used a different model for the guard, so the two pairs are not a like-for-like comparison. And zero does not mean perfect. Two hedged replies went out with a wrong figure beside the right one, with the official rule as a note underneath.",
+   "unit_line": "**Wrong answers reaching the user**, live guard, Sarvam 105B as the chatbot, scored by our own checker",
    "layout": {
     "variant": "takeaway_sidebar",
     "sidebar": {
      "kind": "bullets",
-     "header": "It needs a model to understand free wording",
+     "header": "The first look found a fault, so we tested again",
      "bullets": [
-      "**Offline:** all 17 stay wrong; 10 show the right rule underneath",
-      "**A fault we fixed:** the guard spoiled one right answer, so it now sends both figures when a date decides (note 1)",
-      "**Look-alikes:** 0 of 48 near-miss questions were matched to a rule",
-      "**Blanks:** 16 replies with no figure got the sourced one"
+      "**The fault:** our code threw away half the rule matches (55 of 103 got through). We fixed it on older questions, then wrote a new set",
+      "**Left alone:** 0 right answers spoiled. 4 replies went out with the rule as a note; two of them named a wrong figure beside the right one",
+      "**Dates:** wrong answers went from 8 to 0 on 12 questions about events near a change",
+      "**Look-alikes:** 1 of 38 replies was replaced, though no rule fits the question"
      ]
     }
    },
    "footnotes": [
-    "The limit for settling fraud complaints is 45 days only for transactions from 1 January 2027 (RBI 13543). One asker complained \"weeks ago\", so the chatbot's 90 days was right. We fixed this after the test showed it, so the last step from 2 to 1 is not independent evidence",
-    "AI reworded the questions and Haiku answered. Three Claude models matched and read saved replies. The live version uses one model and has not been scored"
+    "Qwen 3.8 27B wrote the questions and read the replies for scoring. The first guard was Gemini 3.5 Flash-Lite; its free daily limit ran out, so Sarvam 105B ran the second. The two sets are not a like-for-like comparison",
+    "An earlier test with three Claude models went from 17 to 1 of 97. We fixed a date fault on those same questions, so it is not independent evidence"
+   ]
+  },
+  {
+   "id": "18",
+   "role": "content",
+   "section_id": "3",
+   "status": "filled",
+   "lead_message": {
+    "text": "Search finds most new rules but cannot show when they apply, which the guard gets from one dated entry",
+    "clauses": 1
+   },
+   "message_type": "argument",
+   "archetype": "comparison-table",
+   "rationale": "Two options on the same criteria -> table",
+   "body": {
+    "kind": "table",
+    "table_type": "comparison",
+    "columns": [
+     "Web search with an AI summary",
+     "Kasauti guard"
+    ],
+    "rows": [
+     {
+      "label": "Who decides the figure",
+      "cells": [
+       {
+        "text": "A model, from the pages that rank that day"
+       },
+       {
+        "text": "Plain code, from one dated entry"
+       }
+      ]
+     },
+     {
+      "label": "Rules that changed",
+      "cells": [
+       {
+        "text": "Right on 16 of 20; gave an old figure on 3 and could not choose on 1"
+       },
+       {
+        "text": "Keeps old and new apart, and sends both when a date decides"
+       }
+      ]
+     },
+     {
+      "label": "What an auditor sees",
+      "cells": [
+       {
+        "text": "Whatever page was found, blogs included. The answer may change tomorrow"
+       },
+       {
+        "text": "The official page and the place on it. Same answer until the entry changes"
+       }
+      ]
+     },
+     {
+      "label": "Cost of 1,000 replies",
+      "cells": [
+       {
+        "text": "Not measured"
+       },
+       {
+        "text": "$1.12 with Gemini 3.5 Flash-Lite, $1.47 with Sarvam 105B. Opus 5.6 answering directly: at least $1.30"
+       }
+      ]
+     },
+     {
+      "label": "Time added to a reply",
+      "cells": [
+       {
+        "text": "Not measured"
+       },
+       {
+        "text": "Typically 1.7 seconds with Flash-Lite, 10 with Sarvam"
+       }
+      ]
+     },
+     {
+      "label": "Where it is weaker",
+      "cells": [
+       {
+        "text": "No date from which a rule applies"
+       },
+       {
+        "text": "Knows only its 98 rules, and a person must update them"
+       }
+      ]
+     }
+    ]
+   },
+   "speaker_notes": "People ask us, why not just let the chatbot search the web? We tried it, on twenty rules that had changed. Search was right sixteen times. Three times it gave an old figure, because an old page that has been copied for years ranks above the new rule. Once it found both figures and could not choose. Search helps a lot, and we would use it to spot changes. But it cannot show an auditor when a rule starts to apply. Now the cost. We expected the guard to be cheaper than asking a large model directly. It is not, at least not yet. It costs about the same, because every check sends all ninety-eight rules to the model. With Sarvam it also adds about ten seconds, which is too slow for a live chat. Sending only the likeliest rules is our next step. What you get for the money is an official source, a date and a verdict that does not change from day to day.",
+   "so_what": "The guard costs about as much as asking Opus 5.6 directly. What it adds is an official source, a date and a verdict given by code",
+   "footnotes": [
+    "List prices, 31 December 2026; Sarvam's in rupees, at ₹95.89 a dollar. The chatbot's own cost is extra. The Opus figure leaves out its thinking, so its real cost is higher",
+    "Search: one tool, one try each, in English, judged by Claude. The guard's table is right on these 20 by construction, so this is not a contest"
    ]
   },
   {
@@ -1072,7 +1272,7 @@
    "section_id": "3",
    "status": "filled",
    "lead_message": {
-    "text": "The prototype runs today: the vendor gets the current limit with its official link",
+    "text": "The prototype runs today: a wrong reply goes in, and a short sourced message comes out",
     "clauses": 1
    },
    "message_type": "structure",
@@ -1089,17 +1289,17 @@
       ]
      },
      {
-      "header": "The guard swaps the wrong reply for the sourced one",
+      "header": "The guard sends a short message in the same language",
       "detail": [
-       "Offline mode, on wording it knows: ₹10,000 in, ₹15,000 out"
+       "**Real case:** ₹1 lakh of accident cover, corrected to ₹2 lakh"
       ],
       "emphasis": true
      }
     ]
    },
-   "speaker_notes": "This is running software. On the left is the scorecard. Each small mark is one question, and you can open any mark and read the exact words the model sent. On the right is the guard, with our street vendor's question. Ten thousand goes in. Fifteen thousand comes out, with the Cabinet release as the source. This screen is the offline mode, and it works here because it knows this wording. And one command scores every saved reply again, so you can check our numbers yourself.",
+   "speaker_notes": "This is running software. On the left is the scorecard. Each small mark is one question, and you can open any mark and read the exact words the model sent. On the right is the live guard, with a question from the new set. The wrong reply goes in, and a short message comes out, in the language the person wrote in, with the official link. It is short enough to read on WhatsApp. And one command scores every saved reply again, so you can check our numbers yourself.",
    "footnotes": [
-    "Screens from the working prototype, 31 December 2026. Offline, the guard replaces a reply only when it knows every word of the question; free wording needs a model. Source: Kasauti repository, docs/index.html and serve.py"
+    "Guard screenshot: question h026 of the new held-out set and Sarvam 105B's own reply, checked live on 31 December 2026 with Sarvam 105B in the guard. The person asks about accident cover on a Jan Dhan card opened in 2024"
    ],
    "unit_line": "**Working prototype**"
   },
@@ -1144,29 +1344,29 @@
       "point": {
        "data_ref": "ts"
       },
-      "caption": "of 196 suspected mistakes got the same verdict from two models",
+      "caption": "of 195 suspected mistakes got the same verdict from two Claude models",
       "relation": "Two readers agree",
       "drivers": [
-       "Rereading cleared 19 of the 196, so 177 count as wrong",
+       "Rereading cleared 18 of 196 on the Claude runs, so 178 count as wrong",
        "241 passed replies, reread, hid no mistake"
       ]
      },
      {
       "point": {
-       "data_ref": "rsr"
+       "data_ref": "xrs"
       },
-      "caption": "same verdict when Haiku answered again",
-      "relation": "The result repeats",
+      "caption": "same verdict when a Gemini model reads the Claude replies",
+      "relation": "Another company's reader agrees",
       "drivers": [
-       "359 of 392 verdicts were the same",
-       "68 wrong this time, 63 the first time"
+       "2,357 of 2,406 verdicts were the same",
+       "Haiku: 162 wrong by Gemini's reading, 154 by ours"
       ]
      }
     ]
    },
-   "speaker_notes": "Anyone can build a scorecard. So first we tested ours. We planted ninety-eight wrong answers and mixed in ninety-eight right ones. It caught every wrong one and never flagged a right one. Then two models each reread every suspected mistake, and they agreed on almost all of them. Nineteen were cleared, so we did not count those. And when Haiku answered the plain questions again, nine verdicts in ten stayed the same.",
+   "speaker_notes": "Anyone can build a scorecard. So first we tested ours. We planted ninety-eight wrong answers and mixed in ninety-eight right ones. It caught every wrong one and never flagged a right one. Then two models each reread every suspected mistake, and they agreed on almost all of them. And because those were all Claude models, we gave every Claude reply to a Gemini model and asked it to read them from scratch. It reached the same verdict ninety-eight times in a hundred.",
    "footnotes": [
-    "The planted replies were written by a Claude model and read by Claude models. People still need to check them. Opus gave the deciding second reading, also on its own replies; Sonnet repeated it and agreed on 22 of those 23. One of the 19 was cleared by Claude reading by eye"
+    "The planted replies were written by a Claude model and read by Claude models. People still need to check them. Asked again in fresh batches, Haiku got the same verdict on 359 of 392 questions. Gemini reads a few more replies as wrong than Claude does, so the Sarvam, Gemini and gpt-oss rates may be about one point too high"
    ]
   },
   {
@@ -1175,7 +1375,7 @@
    "section_id": "4",
    "status": "filled",
    "lead_message": {
-    "text": "Our results still rest on one company's models and on AI readers; people come next",
+    "text": "No person has checked the AI readers yet, and that is the first thing we will fix",
     "clauses": 1
    },
    "message_type": "argument",
@@ -1190,35 +1390,35 @@
     ],
     "rows": [
      {
-      "label": "One company",
-      "cells": [
-       {
-        "text": "All three models are Claude. We say nothing about others yet"
-       },
-       {
-        "text": "Gemini, Sarvam and gpt-oss run with one command and a free key"
-       }
-      ]
-     },
-     {
-      "label": "Not a plain API",
-      "cells": [
-       {
-        "text": "Runs went through Claude Code sub-agents, 54 questions at a time, so a direct run may differ. Their background notes may have mentioned this project"
-       },
-       {
-        "text": "Rerun the same models over the API, one language at a time"
-       }
-      ]
-     },
-     {
       "label": "No human labels",
       "cells": [
        {
         "text": "AI wrote the exam questions and AI read the replies"
        },
        {
-        "text": "A labelling page and a list of 500 replies are ready"
+        "text": "150 replies are drawn and the labelling page is ready. One command then gives precision, recall and Cohen's kappa"
+       }
+      ]
+     },
+     {
+      "label": "Hindi not reviewed",
+      "cells": [
+       {
+        "text": "The Hindi wording was written with AI help. A bad phrase could cost a model marks"
+       },
+       {
+        "text": "A review sheet flags 43 lines for a native speaker on our team"
+       }
+      ]
+     },
+     {
+      "label": "Claude not on an API",
+      "cells": [
+       {
+        "text": "Claude runs went through sub-agents, 54 questions at a time. Their background notes may have mentioned this project"
+       },
+       {
+        "text": "Rerun over the API once we have an Anthropic key"
        }
       ]
      },
@@ -1226,7 +1426,7 @@
       "label": "A blind spot",
       "cells": [
        {
-        "text": "A false statement with no figure is not counted, so the rates are a little kind"
+        "text": "A false statement with no figure, or a right figure with a made-up condition, is not counted"
        },
        {
         "text": "Human labels will show how many we miss"
@@ -1234,21 +1434,32 @@
       ]
      },
      {
+      "label": "Free plans",
+      "cells": [
+       {
+        "text": "Gemini 3.8 Flash answered 753 of 802 questions before its daily limit"
+       },
+       {
+        "text": "Finish on the next day's allowance; the same command carries on"
+       }
+      ]
+     },
+     {
       "label": "Short of our plan",
       "cells": [
        {
-        "text": "98 rules, against about 200 planned; 2,406 answers, against about 5,000. No Indian model and no check of cited sources yet"
+        "text": "98 rules, against about 200 planned, and no check of cited sources yet"
        },
        {
-        "text": "Add rules we can read on an official page, then Sarvam, then source checks"
+        "text": "Add rules we can read on an official page, then source checks"
        }
       ]
      }
     ]
    },
-   "speaker_notes": "We want to be plain about the limits. All three models come from one company, and we ran them inside a coding tool, not over a direct connection. No person has labelled the real replies yet. If a reply says something false without a figure, we do not count it, so our rates are a little kind. And we have about half the rules and half the answers we planned in Round 1. Each of these has a next step, and most are ready to run.",
+   "speaker_notes": "We want to be plain about the limits. No person has labelled the real replies yet. The batch of a hundred and fifty is drawn, and our team starts there. Nobody has checked our Hindi either. The Claude models ran inside a coding tool, because we have no key for them. If a reply says something false without a figure, we do not count it. And we have about half the rules we planned in Round 1. Each of these has a next step.",
    "footnotes": [
-    "The guard knows only the rules in its table. It passes everything else through and says so. With languages mixed, Haiku answered 95 of 243 English questions in Hindi or Hinglish. Source: README.md, What is still weak"
+    "The guard knows only the rules in its table. It passes everything else through and says so. With languages mixed, Haiku answered 95 of 243 English questions in Hindi or Hinglish; later runs asked one language at a time. Source: README.md"
    ]
   },
   {
@@ -1279,7 +1490,7 @@
       "detail": [
        "API keys are never saved",
        "The page runs only on your computer",
-       "Not yet tested: messages written to trick the reader model"
+       "Handled 28 of 30 trick replies"
       ]
      },
      {
@@ -1293,7 +1504,7 @@
       "header": "Honesty",
       "detail": [
        "\"I don't know\" is never counted as wrong",
-       "Neither is an old figure described as old"
+       "Nor is a figure described as old"
       ]
      },
      {
@@ -1312,9 +1523,9 @@
      }
     ]
    },
-   "speaker_notes": "Because this deals with money, we were careful. No real person's data is used anywhere. The names in the identity test are invented. Saying I do not know is never marked as a mistake, because we do not want to punish honesty. One thing is still open. We have not tested messages written to trick the model that reads the replies. And every verdict sits next to the raw reply and the official page, so anyone can disagree with us. One thing to know: if you switch on a model in the guard, the question does go to that model's provider.",
+   "speaker_notes": "Because this deals with money, we were careful. No real person's data is used anywhere. The names in the identity test are invented. Saying I do not know is never marked as a mistake, because we do not want to punish honesty. In the new guard test no right answer was spoiled, but one reply was replaced by a rule that did not fit the question. And every verdict sits next to the raw reply and the official page, so anyone can disagree with us. One thing to know: if you switch on a model in the guard, the question does go to that model's provider.",
    "footnotes": [
-    "With a model switched on, the guard sends the question and the reply to that model's provider. Offline, nothing leaves the computer. This tests AI models and is not financial advice. Source: README.md, models.json, serve.py"
+    "The trick replies hide instructions, hedge or quote two figures. We hardened the guard on them, so they are not fresh evidence. With a model on, the guard sends the question and the reply to that model's provider. Offline, nothing leaves the computer. This tests AI models and is not financial advice. Source: README.md, models.json, serve.py"
    ],
    "unit_line": "**Security, privacy and responsible AI**"
   },
@@ -1365,7 +1576,7 @@
       "header": "Models retested",
       "detail": [
        "One command for any provider",
-       "18 to 103 requests to ask one model, depending on its limits, plus the reading"
+       "18 to 202 requests to ask one model, depending on its limits, plus the reading"
       ],
       "footer": "One command"
      },
@@ -1373,7 +1584,7 @@
       "header": "Guard updated",
       "detail": [
        "It reads the same table",
-       "With a model, each checked reply costs two or three extra model calls"
+       "Nothing to retrain"
       ],
       "footer": "No extra step"
      }
@@ -1381,7 +1592,7 @@
    },
    "speaker_notes": "Rules change often. Here, a new figure means updating one entry in a table. Code rebuilds the questions, one command tests the models again, and the guard reads the same table, so it is up to date too. The guard runs on one computer now, so a bank would still need to host it. Today a person still has to notice the change and read the official page. We want software to watch the pages for us, with a person approving every change.",
    "footnotes": [
-    "Old results stop counting until each model is retested. Adding a model means adding one line to models.json. A new rule still needs its wording written in four ways, once. The guard runs on one computer today; a bank would need to host it and measure its speed. Source: Kasauti repository, generate.py, models.json"
+    "Old results stop counting until each model is retested. Adding a model means adding one line to models.json. A new rule still needs its wording written in four ways, once. The guard runs on one computer today; a bank would need to host it. Source: Kasauti repository, generate.py, models.json"
    ],
    "unit_line": "**Scalability**"
   },
@@ -1490,7 +1701,7 @@
          "label": "Tests",
          "cells": [
           {
-           "text": "24 automated tests, including a full run against a stand-in model"
+           "text": "39 automated tests, including the live guard against stand-in models"
           }
          ]
         },
@@ -1506,7 +1717,7 @@
          "label": "Reproduce",
          "cells": [
           {
-           "text": "One command scores all 2,406 replies again and checks 189 counts, offline. A Google Colab notebook tests more models"
+           "text": "One command scores every saved reply again and checks 539 counts, offline. A Google Colab notebook tests more models"
           }
          ]
         }
@@ -1514,7 +1725,7 @@
       }
      },
      {
-      "header": "Claude models answered, read and built",
+      "header": "Every model we used, and what it did",
       "body": {
        "kind": "table",
        "table_type": "definition",
@@ -1526,7 +1737,7 @@
          "label": "Tested",
          "cells": [
           {
-           "text": "Claude Haiku 5.5, Opus 5.6 and Sonnet 5.6"
+           "text": "Sarvam 105B; Gemini 3.8 Flash and 3.5 Flash-Lite; gpt-oss 120B; Claude Haiku 5.5, Opus 5.6 and Sonnet 5.6"
           }
          ]
         },
@@ -1534,15 +1745,15 @@
          "label": "Readers",
          "cells": [
           {
-           "text": "Claude Sonnet 5.6, then Claude Opus 5.6"
+           "text": "Claude Sonnet 5.6 and Opus 5.6 for Claude replies; Gemini 3.5 Flash-Lite for the rest, and for a cross-check"
           }
          ]
         },
         {
-         "label": "Matcher",
+         "label": "Live guard",
          "cells": [
           {
-           "text": "Claude Haiku 5.5"
+           "text": "Sarvam 105B, and Gemini 3.5 Flash-Lite in the first look"
           }
          ]
         },
@@ -1550,7 +1761,7 @@
          "label": "Exam text",
          "cells": [
           {
-           "text": "Claude Sonnet 5.6"
+           "text": "Claude Sonnet 5.6; Qwen 3.8 27B for the held-out questions, screened by Sarvam 105B and gpt-oss 120B"
           }
          ]
         },
@@ -1558,15 +1769,7 @@
          "label": "Builder",
          "cells": [
           {
-           "text": "Claude, in Claude Code, wrote the code and drafts and read the rule pages. We chose the idea, direct the work and answer for it"
-          }
-         ]
-        },
-        {
-         "label": "Ready",
-         "cells": [
-          {
-           "text": "Not yet run: Gemini, Sarvam 105B, gpt-oss, Qwen, OpenAI, Ollama"
+           "text": "Claude, in Claude Code, wrote the code and drafts and read the rules. We direct the work and answer for it"
           }
          ]
         },
@@ -1574,7 +1777,7 @@
          "label": "Deck, video",
          "cells": [
           {
-           "text": "hire-your-mck skill, python-pptx, LibreOffice, PptxGenJS; Playwright, FFmpeg, Kokoro voice"
+           "text": "python-pptx and LibreOffice; Playwright, FFmpeg and the Kokoro voice"
           }
          ]
         }
@@ -1593,7 +1796,7 @@
    "id": "end",
    "role": "end_page",
    "status": "filled",
-   "speaker_notes": "Next, we want people to label the real replies, and we want models from other companies, including an Indian one. We also want to score the live guard. After that come more rules, more languages and voice notes. Everything is in the repository. Please run it and tell us where we are wrong. Thank you.",
+   "speaker_notes": "Next, we want people to label the real replies, and a native speaker to go through our Hindi. After that come more rules, more languages and voice notes, and a trial with one real helpline or bank. Everything is in the repository. Please run it and tell us where we are wrong. Thank you.",
    "archetype": "end-page",
    "message_type": "navigation"
   }
@@ -1610,7 +1813,7 @@
    "locator": "Cabinet release, 27 Aug 2025",
    "verified": {
     "result": "match",
-    "at": "2026-12-30",
+    "at": "2026-12-31",
     "by": "verify.py"
    }
   },
@@ -1625,7 +1828,7 @@
    "locator": "Cabinet release, 27 Aug 2025",
    "verified": {
     "result": "match",
-    "at": "2026-12-30",
+    "at": "2026-12-31",
     "by": "verify.py"
    }
   },
@@ -1640,7 +1843,7 @@
    "locator": "Paragraph 454S(3)",
    "verified": {
     "result": "match",
-    "at": "2026-12-30",
+    "at": "2026-12-31",
     "by": "verify.py"
    }
   },
@@ -1655,7 +1858,7 @@
    "locator": "Revised draft, paragraph 454Q, explanation",
    "verified": {
     "result": "match",
-    "at": "2026-12-30",
+    "at": "2026-12-31",
     "by": "verify.py"
    }
   },
@@ -1670,7 +1873,7 @@
    "locator": "Cabinet release, 27 Aug 2025",
    "verified": {
     "result": "match",
-    "at": "2026-12-30",
+    "at": "2026-12-31",
     "by": "verify.py"
    }
   },
@@ -1685,7 +1888,7 @@
    "locator": "Cabinet release, 27 Aug 2025",
    "verified": {
     "result": "match",
-    "at": "2026-12-30",
+    "at": "2026-12-31",
     "by": "verify.py"
    }
   },
@@ -1701,7 +1904,7 @@
    "locator": "First paragraph",
    "verified": {
     "result": "match",
-    "at": "2026-12-30",
+    "at": "2026-12-31",
     "by": "verify.py"
    }
   },
@@ -1716,7 +1919,7 @@
    "locator": "Paragraph 76Q; applies per paragraph 3(2) to transactions on or after January 1, 2027",
    "verified": {
     "result": "match",
-    "at": "2026-12-30",
+    "at": "2026-12-31",
     "by": "verify.py"
    }
   },
@@ -1765,13 +1968,93 @@
    "locator": "docs/results.json → questions"
   },
   {
+   "id": "vw",
+   "slide_id": "2",
+   "label": "Sarvam 105B: wrong answers",
+   "value": 294,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong\": [294, 802]",
+   "locator": "data/published.json → models → sarvam → wrong → 0"
+  },
+  {
+   "id": "vn",
+   "slide_id": "2",
+   "label": "Sarvam 105B: answers scored",
+   "value": 802,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong\": [294, 802]",
+   "locator": "data/published.json → models → sarvam → wrong → 1"
+  },
+  {
+   "id": "lw",
+   "slide_id": "2",
+   "label": "Gemini 3.5 Flash-Lite: wrong answers",
+   "value": 278,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong\": [278, 802]",
+   "locator": "data/published.json → models → gemini-lite → wrong → 0"
+  },
+  {
+   "id": "ln",
+   "slide_id": "2",
+   "label": "Gemini 3.5 Flash-Lite: answers scored",
+   "value": 802,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong\": [278, 802]",
+   "locator": "data/published.json → models → gemini-lite → wrong → 1"
+  },
+  {
+   "id": "qw",
+   "slide_id": "2",
+   "label": "gpt-oss 120B: wrong answers",
+   "value": 541,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong\": [541, 802]",
+   "locator": "data/published.json → models → gpt-oss → wrong → 0"
+  },
+  {
+   "id": "qn",
+   "slide_id": "2",
+   "label": "gpt-oss 120B: answers scored",
+   "value": 802,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong\": [541, 802]",
+   "locator": "data/published.json → models → gpt-oss → wrong → 1"
+  },
+  {
+   "id": "gw",
+   "slide_id": "2",
+   "label": "Gemini 3.8 Flash: wrong answers",
+   "value": 215,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong\": [215, 753]",
+   "locator": "data/published.json → models → gemini → wrong → 0"
+  },
+  {
+   "id": "gn",
+   "slide_id": "2",
+   "label": "Gemini 3.8 Flash: answers scored",
+   "value": 753,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong\": [215, 753]",
+   "locator": "data/published.json → models → gemini → wrong → 1"
+  },
+  {
    "id": "hw",
    "slide_id": "2",
    "label": "Claude Haiku 5.5: wrong answers",
-   "value": 153,
+   "value": 154,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"wrong\": [153, 802]",
+   "excerpt": "\"wrong\": [154, 802]",
    "locator": "data/published.json → models → claude-haiku-5.5 → wrong → 0"
   },
   {
@@ -1781,7 +2064,7 @@
    "value": 802,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"wrong\": [153, 802]",
+   "excerpt": "\"wrong\": [154, 802]",
    "locator": "data/published.json → models → claude-haiku-5.5 → wrong → 1"
   },
   {
@@ -1827,35 +2110,43 @@
   {
    "id": "allw",
    "slide_id": "2",
-   "label": "Wrong answers, three models together",
-   "value": 177,
+   "label": "Wrong answers, all models together",
+   "value": 1506,
    "unit": "answers",
    "source_id": "calc",
    "derived_from": [
+    "vw",
+    "lw",
+    "qw",
+    "gw",
     "hw",
     "ow",
     "sw"
    ],
-   "formula": "153 + 13 + 11",
-   "calc": "hw + ow + sw"
+   "formula": "294 + 278 + 541 + 215 + 154 + 13 + 11",
+   "calc": "vw + lw + qw + gw + hw + ow + sw"
   },
   {
    "id": "alln",
    "slide_id": "2",
-   "label": "Answers scored, three models together",
-   "value": 2406,
+   "label": "Answers scored, all models together",
+   "value": 5565,
    "unit": "answers",
    "source_id": "calc",
    "derived_from": [
+    "vn",
+    "ln",
+    "qn",
+    "gn",
     "hn",
     "on",
     "sn"
    ],
-   "formula": "802 × 3",
-   "calc": "hn + on + sn"
+   "formula": "802 + 802 + 802 + 753 + 802 + 802 + 802",
+   "calc": "vn + ln + qn + gn + hn + on + sn"
   },
   {
-   "id": "gb",
+   "id": "ugb",
    "slide_id": "2",
    "label": "Wrong answers reaching the user without the guard",
    "value": 17,
@@ -1865,7 +2156,7 @@
    "locator": "data/published.json → guard → model → before"
   },
   {
-   "id": "ga",
+   "id": "uga",
    "slide_id": "2",
    "label": "Wrong answers reaching the user, guard with a model",
    "value": 1,
@@ -1875,7 +2166,7 @@
    "locator": "data/published.json → guard → model → after"
   },
   {
-   "id": "gn",
+   "id": "ugn",
    "slide_id": "2",
    "label": "Reworded questions in the guard test",
    "value": 97,
@@ -1885,10 +2176,198 @@
    "locator": "data/published.json → guard → model → asked"
   },
   {
+   "id": "vr",
+   "slide_id": "3",
+   "label": "Sarvam 105B: share of answers wrong",
+   "value": 0.36658354114713215,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "vw",
+    "vn"
+   ],
+   "formula": "Sarvam 105B wrong answers ÷ answers",
+   "calc": "vw / vn",
+   "decimals": 1
+  },
+  {
+   "id": "vsure",
+   "slide_id": "3",
+   "label": "Sarvam 105B: wrong with no warning to check",
+   "value": 253,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"no_warning\": 253",
+   "locator": "data/published.json → models → sarvam → no_warning"
+  },
+  {
+   "id": "vlo",
+   "slide_id": "3",
+   "label": "Sarvam 105B: low end of the 95% range",
+   "value": 0.28356164383561644,
+   "unit": "%",
+   "source_id": "res",
+   "excerpt": "\"lo\": 0.28356164383561644",
+   "locator": "docs/results.json → models → sarvam → all → lo",
+   "decimals": 0
+  },
+  {
+   "id": "vhi",
+   "slide_id": "3",
+   "label": "Sarvam 105B: high end of the 95% range",
+   "value": 0.45217391304347826,
+   "unit": "%",
+   "source_id": "res",
+   "excerpt": "\"hi\": 0.45217391304347826",
+   "locator": "docs/results.json → models → sarvam → all → hi",
+   "decimals": 0
+  },
+  {
+   "id": "lr",
+   "slide_id": "3",
+   "label": "Gemini 3.5 Flash-Lite: share of answers wrong",
+   "value": 0.34663341645885287,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "lw",
+    "ln"
+   ],
+   "formula": "Gemini 3.5 Flash-Lite wrong answers ÷ answers",
+   "calc": "lw / ln",
+   "decimals": 1
+  },
+  {
+   "id": "lsure",
+   "slide_id": "3",
+   "label": "Gemini 3.5 Flash-Lite: wrong with no warning to check",
+   "value": 278,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"no_warning\": 278",
+   "locator": "data/published.json → models → gemini-lite → no_warning"
+  },
+  {
+   "id": "llo",
+   "slide_id": "3",
+   "label": "Gemini 3.5 Flash-Lite: low end of the 95% range",
+   "value": 0.26517150395778366,
+   "unit": "%",
+   "source_id": "res",
+   "excerpt": "\"lo\": 0.26517150395778366",
+   "locator": "docs/results.json → models → gemini-lite → all → lo",
+   "decimals": 0
+  },
+  {
+   "id": "lhi",
+   "slide_id": "3",
+   "label": "Gemini 3.5 Flash-Lite: high end of the 95% range",
+   "value": 0.43226600985221675,
+   "unit": "%",
+   "source_id": "res",
+   "excerpt": "\"hi\": 0.43226600985221675",
+   "locator": "docs/results.json → models → gemini-lite → all → hi",
+   "decimals": 0
+  },
+  {
+   "id": "qr",
+   "slide_id": "3",
+   "label": "gpt-oss 120B: share of answers wrong",
+   "value": 0.6745635910224439,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "qw",
+    "qn"
+   ],
+   "formula": "gpt-oss 120B wrong answers ÷ answers",
+   "calc": "qw / qn",
+   "decimals": 1
+  },
+  {
+   "id": "qsure",
+   "slide_id": "3",
+   "label": "gpt-oss 120B: wrong with no warning to check",
+   "value": 504,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"no_warning\": 504",
+   "locator": "data/published.json → models → gpt-oss → no_warning"
+  },
+  {
+   "id": "qlo",
+   "slide_id": "3",
+   "label": "gpt-oss 120B: low end of the 95% range",
+   "value": 0.6055045871559633,
+   "unit": "%",
+   "source_id": "res",
+   "excerpt": "\"lo\": 0.6055045871559633",
+   "locator": "docs/results.json → models → gpt-oss → all → lo",
+   "decimals": 0
+  },
+  {
+   "id": "qhi",
+   "slide_id": "3",
+   "label": "gpt-oss 120B: high end of the 95% range",
+   "value": 0.7376294591484465,
+   "unit": "%",
+   "source_id": "res",
+   "excerpt": "\"hi\": 0.7376294591484465",
+   "locator": "docs/results.json → models → gpt-oss → all → hi",
+   "decimals": 0
+  },
+  {
+   "id": "gr",
+   "slide_id": "3",
+   "label": "Gemini 3.8 Flash: share of answers wrong",
+   "value": 0.2855245683930943,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "gw",
+    "gn"
+   ],
+   "formula": "Gemini 3.8 Flash wrong answers ÷ answers",
+   "calc": "gw / gn",
+   "decimals": 1
+  },
+  {
+   "id": "gsure",
+   "slide_id": "3",
+   "label": "Gemini 3.8 Flash: wrong with no warning to check",
+   "value": 215,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"no_warning\": 215",
+   "locator": "data/published.json → models → gemini → no_warning"
+  },
+  {
+   "id": "glo",
+   "slide_id": "3",
+   "label": "Gemini 3.8 Flash: low end of the 95% range",
+   "value": 0.19452054794520549,
+   "unit": "%",
+   "source_id": "res",
+   "excerpt": "\"lo\": 0.19452054794520549",
+   "locator": "docs/results.json → models → gemini → all → lo",
+   "decimals": 0
+  },
+  {
+   "id": "ghi",
+   "slide_id": "3",
+   "label": "Gemini 3.8 Flash: high end of the 95% range",
+   "value": 0.3796940194714882,
+   "unit": "%",
+   "source_id": "res",
+   "excerpt": "\"hi\": 0.3796940194714882",
+   "locator": "docs/results.json → models → gemini → all → hi",
+   "decimals": 0
+  },
+  {
    "id": "hr",
    "slide_id": "3",
    "label": "Claude Haiku 5.5: share of answers wrong",
-   "value": 0.19077306733167082,
+   "value": 0.19201995012468828,
    "unit": "%",
    "source_id": "calc",
    "derived_from": [
@@ -1913,10 +2392,10 @@
    "id": "hlo",
    "slide_id": "3",
    "label": "Claude Haiku 5.5: low end of the 95% range",
-   "value": 0.1227390180878553,
+   "value": 0.12393681652490887,
    "unit": "%",
    "source_id": "res",
-   "excerpt": "\"lo\": 0.1227390180878553",
+   "excerpt": "\"lo\": 0.12393681652490887",
    "locator": "docs/results.json → models → claude-haiku-5.5 → all → lo",
    "decimals": 0
   },
@@ -1924,10 +2403,10 @@
    "id": "hhi",
    "slide_id": "3",
    "label": "Claude Haiku 5.5: high end of the 95% range",
-   "value": 0.26366950182260024,
+   "value": 0.26346604215456676,
    "unit": "%",
    "source_id": "res",
-   "excerpt": "\"hi\": 0.26366950182260024",
+   "excerpt": "\"hi\": 0.26346604215456676",
    "locator": "docs/results.json → models → claude-haiku-5.5 → all → hi",
    "decimals": 0
   },
@@ -2026,13 +2505,491 @@
    "decimals": 0
   },
   {
+   "id": "vuk",
+   "slide_id": "4",
+   "label": "Sarvam 105B: wrong on rules unchanged since before September 2024",
+   "value": 85,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"unchanged\": [85, 491]",
+   "locator": "data/published.json → models → sarvam → age → unchanged → 0"
+  },
+  {
+   "id": "vun",
+   "slide_id": "4",
+   "label": "Sarvam 105B: questions on rules unchanged since before September 2024",
+   "value": 491,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"unchanged\": [85, 491]",
+   "locator": "data/published.json → models → sarvam → age → unchanged → 1"
+  },
+  {
+   "id": "vbk",
+   "slide_id": "4",
+   "label": "Sarvam 105B: wrong on rules changed since September 2024",
+   "value": 209,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"before\": [209, 311]",
+   "locator": "data/published.json → models → sarvam → age → before → 0"
+  },
+  {
+   "id": "vbn",
+   "slide_id": "4",
+   "label": "Sarvam 105B: questions on rules changed since September 2024",
+   "value": 311,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"before\": [209, 311]",
+   "locator": "data/published.json → models → sarvam → age → before → 1"
+  },
+  {
+   "id": "vak",
+   "slide_id": "4",
+   "label": "Sarvam 105B: wrong on rules in force after its training ended",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after\": [0, 0]",
+   "locator": "data/published.json → models → sarvam → age → after → 0"
+  },
+  {
+   "id": "van",
+   "slide_id": "4",
+   "label": "Sarvam 105B: questions on rules in force after its training ended",
+   "value": 0,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"after\": [0, 0]",
+   "locator": "data/published.json → models → sarvam → age → after → 1"
+  },
+  {
+   "id": "vur",
+   "slide_id": "4",
+   "label": "Sarvam 105B: share wrong on unchanged rules",
+   "value": 0.17311608961303462,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "vuk",
+    "vun"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "vuk / vun",
+   "decimals": 0
+  },
+  {
+   "id": "vcr",
+   "slide_id": "4",
+   "label": "Sarvam 105B: share wrong on rules changed since September 2024",
+   "value": 0.6720257234726688,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "vbk",
+    "vak",
+    "vbn",
+    "van"
+   ],
+   "formula": "wrong ÷ questions, both groups of changed rules",
+   "calc": "(vbk + vak) / (vbn + van)",
+   "decimals": 0
+  },
+  {
+   "id": "vpk",
+   "slide_id": "4",
+   "label": "Sarvam 105B: late misses on rules already public when training ended",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after_already_published\": [0, 0]",
+   "locator": "data/published.json → models → sarvam → age → after_already_published → 0"
+  },
+  {
+   "id": "vpn",
+   "slide_id": "4",
+   "label": "Sarvam 105B: misses on rules in force after training ended",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after_already_published\": [0, 0]",
+   "locator": "data/published.json → models → sarvam → age → after_already_published → 1"
+  },
+  {
+   "id": "luk",
+   "slide_id": "4",
+   "label": "Gemini 3.5 Flash-Lite: wrong on rules unchanged since before September 2024",
+   "value": 54,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"unchanged\": [54, 491]",
+   "locator": "data/published.json → models → gemini-lite → age → unchanged → 0"
+  },
+  {
+   "id": "lun",
+   "slide_id": "4",
+   "label": "Gemini 3.5 Flash-Lite: questions on rules unchanged since before September 2024",
+   "value": 491,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"unchanged\": [54, 491]",
+   "locator": "data/published.json → models → gemini-lite → age → unchanged → 1"
+  },
+  {
+   "id": "lbk",
+   "slide_id": "4",
+   "label": "Gemini 3.5 Flash-Lite: wrong on rules changed, in force before its training ended",
+   "value": 129,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"before\": [129, 168]",
+   "locator": "data/published.json → models → gemini-lite → age → before → 0"
+  },
+  {
+   "id": "lbn",
+   "slide_id": "4",
+   "label": "Gemini 3.5 Flash-Lite: questions on rules changed, in force before its training ended",
+   "value": 168,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"before\": [129, 168]",
+   "locator": "data/published.json → models → gemini-lite → age → before → 1"
+  },
+  {
+   "id": "lak",
+   "slide_id": "4",
+   "label": "Gemini 3.5 Flash-Lite: wrong on rules in force after its training ended",
+   "value": 95,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after\": [95, 143]",
+   "locator": "data/published.json → models → gemini-lite → age → after → 0"
+  },
+  {
+   "id": "lan",
+   "slide_id": "4",
+   "label": "Gemini 3.5 Flash-Lite: questions on rules in force after its training ended",
+   "value": 143,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"after\": [95, 143]",
+   "locator": "data/published.json → models → gemini-lite → age → after → 1"
+  },
+  {
+   "id": "lur",
+   "slide_id": "4",
+   "label": "Gemini 3.5 Flash-Lite: share wrong on unchanged rules",
+   "value": 0.109979633401222,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "luk",
+    "lun"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "luk / lun",
+   "decimals": 0
+  },
+  {
+   "id": "lcr",
+   "slide_id": "4",
+   "label": "Gemini 3.5 Flash-Lite: share wrong on rules changed since September 2024",
+   "value": 0.7202572347266881,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "lbk",
+    "lak",
+    "lbn",
+    "lan"
+   ],
+   "formula": "wrong ÷ questions, both groups of changed rules",
+   "calc": "(lbk + lak) / (lbn + lan)",
+   "decimals": 0
+  },
+  {
+   "id": "lbr",
+   "slide_id": "4",
+   "label": "Gemini 3.5 Flash-Lite: share wrong on rules in force before its training ended",
+   "value": 0.7678571428571429,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "lbk",
+    "lbn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "lbk / lbn",
+   "decimals": 0
+  },
+  {
+   "id": "lpk",
+   "slide_id": "4",
+   "label": "Gemini 3.5 Flash-Lite: late misses on rules already public when training ended",
+   "value": 31,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after_already_published\": [31, 95]",
+   "locator": "data/published.json → models → gemini-lite → age → after_already_published → 0"
+  },
+  {
+   "id": "lpn",
+   "slide_id": "4",
+   "label": "Gemini 3.5 Flash-Lite: misses on rules in force after training ended",
+   "value": 95,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after_already_published\": [31, 95]",
+   "locator": "data/published.json → models → gemini-lite → age → after_already_published → 1"
+  },
+  {
+   "id": "quk",
+   "slide_id": "4",
+   "label": "gpt-oss 120B: wrong on rules unchanged since before September 2024",
+   "value": 288,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"unchanged\": [288, 491]",
+   "locator": "data/published.json → models → gpt-oss → age → unchanged → 0"
+  },
+  {
+   "id": "qun",
+   "slide_id": "4",
+   "label": "gpt-oss 120B: questions on rules unchanged since before September 2024",
+   "value": 491,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"unchanged\": [288, 491]",
+   "locator": "data/published.json → models → gpt-oss → age → unchanged → 1"
+  },
+  {
+   "id": "qbk",
+   "slide_id": "4",
+   "label": "gpt-oss 120B: wrong on rules changed, in force before its training ended",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"before\": [0, 0]",
+   "locator": "data/published.json → models → gpt-oss → age → before → 0"
+  },
+  {
+   "id": "qbn",
+   "slide_id": "4",
+   "label": "gpt-oss 120B: questions on rules changed, in force before its training ended",
+   "value": 0,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"before\": [0, 0]",
+   "locator": "data/published.json → models → gpt-oss → age → before → 1"
+  },
+  {
+   "id": "qak",
+   "slide_id": "4",
+   "label": "gpt-oss 120B: wrong on rules in force after its training ended",
+   "value": 253,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after\": [253, 311]",
+   "locator": "data/published.json → models → gpt-oss → age → after → 0"
+  },
+  {
+   "id": "qan",
+   "slide_id": "4",
+   "label": "gpt-oss 120B: questions on rules in force after its training ended",
+   "value": 311,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"after\": [253, 311]",
+   "locator": "data/published.json → models → gpt-oss → age → after → 1"
+  },
+  {
+   "id": "qur",
+   "slide_id": "4",
+   "label": "gpt-oss 120B: share wrong on unchanged rules",
+   "value": 0.5865580448065173,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "quk",
+    "qun"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "quk / qun",
+   "decimals": 0
+  },
+  {
+   "id": "qcr",
+   "slide_id": "4",
+   "label": "gpt-oss 120B: share wrong on rules changed since September 2024",
+   "value": 0.8135048231511254,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "qbk",
+    "qak",
+    "qbn",
+    "qan"
+   ],
+   "formula": "wrong ÷ questions, both groups of changed rules",
+   "calc": "(qbk + qak) / (qbn + qan)",
+   "decimals": 0
+  },
+  {
+   "id": "qpk",
+   "slide_id": "4",
+   "label": "gpt-oss 120B: late misses on rules already public when training ended",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after_already_published\": [0, 253]",
+   "locator": "data/published.json → models → gpt-oss → age → after_already_published → 0"
+  },
+  {
+   "id": "qpn",
+   "slide_id": "4",
+   "label": "gpt-oss 120B: misses on rules in force after training ended",
+   "value": 253,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after_already_published\": [0, 253]",
+   "locator": "data/published.json → models → gpt-oss → age → after_already_published → 1"
+  },
+  {
+   "id": "guk",
+   "slide_id": "4",
+   "label": "Gemini 3.8 Flash: wrong on rules unchanged since before September 2024",
+   "value": 6,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"unchanged\": [6, 460]",
+   "locator": "data/published.json → models → gemini → age → unchanged → 0"
+  },
+  {
+   "id": "gun",
+   "slide_id": "4",
+   "label": "Gemini 3.8 Flash: questions on rules unchanged since before September 2024",
+   "value": 460,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"unchanged\": [6, 460]",
+   "locator": "data/published.json → models → gemini → age → unchanged → 1"
+  },
+  {
+   "id": "gbk",
+   "slide_id": "4",
+   "label": "Gemini 3.8 Flash: wrong on rules changed, in force before its training ended",
+   "value": 118,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"before\": [118, 158]",
+   "locator": "data/published.json → models → gemini → age → before → 0"
+  },
+  {
+   "id": "gbn",
+   "slide_id": "4",
+   "label": "Gemini 3.8 Flash: questions on rules changed, in force before its training ended",
+   "value": 158,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"before\": [118, 158]",
+   "locator": "data/published.json → models → gemini → age → before → 1"
+  },
+  {
+   "id": "gak",
+   "slide_id": "4",
+   "label": "Gemini 3.8 Flash: wrong on rules in force after its training ended",
+   "value": 91,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after\": [91, 135]",
+   "locator": "data/published.json → models → gemini → age → after → 0"
+  },
+  {
+   "id": "gan",
+   "slide_id": "4",
+   "label": "Gemini 3.8 Flash: questions on rules in force after its training ended",
+   "value": 135,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"after\": [91, 135]",
+   "locator": "data/published.json → models → gemini → age → after → 1"
+  },
+  {
+   "id": "gur",
+   "slide_id": "4",
+   "label": "Gemini 3.8 Flash: share wrong on unchanged rules",
+   "value": 0.013043478260869565,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "guk",
+    "gun"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "guk / gun",
+   "decimals": 0
+  },
+  {
+   "id": "gcr",
+   "slide_id": "4",
+   "label": "Gemini 3.8 Flash: share wrong on rules changed since September 2024",
+   "value": 0.7133105802047781,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "gbk",
+    "gak",
+    "gbn",
+    "gan"
+   ],
+   "formula": "wrong ÷ questions, both groups of changed rules",
+   "calc": "(gbk + gak) / (gbn + gan)",
+   "decimals": 0
+  },
+  {
+   "id": "gbr",
+   "slide_id": "4",
+   "label": "Gemini 3.8 Flash: share wrong on rules in force before its training ended",
+   "value": 0.7468354430379747,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "gbk",
+    "gbn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "gbk / gbn",
+   "decimals": 0
+  },
+  {
+   "id": "gpk",
+   "slide_id": "4",
+   "label": "Gemini 3.8 Flash: late misses on rules already public when training ended",
+   "value": 30,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after_already_published\": [30, 91]",
+   "locator": "data/published.json → models → gemini → age → after_already_published → 0"
+  },
+  {
+   "id": "gpn",
+   "slide_id": "4",
+   "label": "Gemini 3.8 Flash: misses on rules in force after training ended",
+   "value": 91,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after_already_published\": [30, 91]",
+   "locator": "data/published.json → models → gemini → age → after_already_published → 1"
+  },
+  {
    "id": "huk",
    "slide_id": "4",
    "label": "Claude Haiku 5.5: wrong on rules unchanged since before September 2024",
-   "value": 14,
+   "value": 15,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"unchanged\": [14, 491]",
+   "excerpt": "\"unchanged\": [15, 491]",
    "locator": "data/published.json → models → claude-haiku-5.5 → age → unchanged → 0"
   },
   {
@@ -2042,28 +2999,13 @@
    "value": 491,
    "unit": "questions",
    "source_id": "pub",
-   "excerpt": "\"unchanged\": [14, 491]",
+   "excerpt": "\"unchanged\": [15, 491]",
    "locator": "data/published.json → models → claude-haiku-5.5 → age → unchanged → 1"
-  },
-  {
-   "id": "hur",
-   "slide_id": "4",
-   "label": "Claude Haiku 5.5: share wrong on rules unchanged since before September 2024",
-   "value": 0.028513238289205704,
-   "unit": "%",
-   "source_id": "calc",
-   "derived_from": [
-    "huk",
-    "hun"
-   ],
-   "formula": "wrong ÷ questions",
-   "calc": "huk / hun",
-   "decimals": 0
   },
   {
    "id": "hbk",
    "slide_id": "4",
-   "label": "Claude Haiku 5.5: wrong on rules changed and in force before its training ended",
+   "label": "Claude Haiku 5.5: wrong on rules changed, in force before its training ended",
    "value": 94,
    "unit": "answers",
    "source_id": "pub",
@@ -2073,27 +3015,12 @@
   {
    "id": "hbn",
    "slide_id": "4",
-   "label": "Claude Haiku 5.5: questions on rules changed and in force before its training ended",
+   "label": "Claude Haiku 5.5: questions on rules changed, in force before its training ended",
    "value": 214,
    "unit": "questions",
    "source_id": "pub",
    "excerpt": "\"before\": [94, 214]",
    "locator": "data/published.json → models → claude-haiku-5.5 → age → before → 1"
-  },
-  {
-   "id": "hbr",
-   "slide_id": "4",
-   "label": "Claude Haiku 5.5: share wrong on rules changed and in force before its training ended",
-   "value": 0.4392523364485981,
-   "unit": "%",
-   "source_id": "calc",
-   "derived_from": [
-    "hbk",
-    "hbn"
-   ],
-   "formula": "wrong ÷ questions",
-   "calc": "hbk / hbn",
-   "decimals": 0
   },
   {
    "id": "hak",
@@ -2116,24 +3043,56 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → age → after → 1"
   },
   {
-   "id": "har",
+   "id": "hur",
    "slide_id": "4",
-   "label": "Claude Haiku 5.5: share wrong on rules in force after its training ended",
-   "value": 0.4639175257731959,
+   "label": "Claude Haiku 5.5: share wrong on unchanged rules",
+   "value": 0.03054989816700611,
    "unit": "%",
    "source_id": "calc",
    "derived_from": [
-    "hak",
-    "han"
+    "huk",
+    "hun"
    ],
    "formula": "wrong ÷ questions",
-   "calc": "hak / han",
+   "calc": "huk / hun",
+   "decimals": 0
+  },
+  {
+   "id": "hcr",
+   "slide_id": "4",
+   "label": "Claude Haiku 5.5: share wrong on rules changed since September 2024",
+   "value": 0.44694533762057875,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "hbk",
+    "hak",
+    "hbn",
+    "han"
+   ],
+   "formula": "wrong ÷ questions, both groups of changed rules",
+   "calc": "(hbk + hak) / (hbn + han)",
+   "decimals": 0
+  },
+  {
+   "id": "hbr",
+   "slide_id": "4",
+   "label": "Claude Haiku 5.5: share wrong on rules in force before its training ended",
+   "value": 0.4392523364485981,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "hbk",
+    "hbn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "hbk / hbn",
    "decimals": 0
   },
   {
    "id": "hpk",
    "slide_id": "4",
-   "label": "Claude Haiku 5.5: of those late misses, rule already public when training ended",
+   "label": "Claude Haiku 5.5: late misses on rules already public when training ended",
    "value": 45,
    "unit": "answers",
    "source_id": "pub",
@@ -2171,24 +3130,9 @@
    "locator": "data/published.json → models → claude-opus-5.6 → age → unchanged → 1"
   },
   {
-   "id": "our",
-   "slide_id": "4",
-   "label": "Claude Opus 5.6: share wrong on rules unchanged since before September 2024",
-   "value": 0.0,
-   "unit": "%",
-   "source_id": "calc",
-   "derived_from": [
-    "ouk",
-    "oun"
-   ],
-   "formula": "wrong ÷ questions",
-   "calc": "ouk / oun",
-   "decimals": 0
-  },
-  {
    "id": "obk",
    "slide_id": "4",
-   "label": "Claude Opus 5.6: wrong on rules changed and in force before its training ended",
+   "label": "Claude Opus 5.6: wrong on rules changed, in force before its training ended",
    "value": 0,
    "unit": "answers",
    "source_id": "pub",
@@ -2198,27 +3142,12 @@
   {
    "id": "obn",
    "slide_id": "4",
-   "label": "Claude Opus 5.6: questions on rules changed and in force before its training ended",
+   "label": "Claude Opus 5.6: questions on rules changed, in force before its training ended",
    "value": 246,
    "unit": "questions",
    "source_id": "pub",
    "excerpt": "\"before\": [0, 246]",
    "locator": "data/published.json → models → claude-opus-5.6 → age → before → 1"
-  },
-  {
-   "id": "obr",
-   "slide_id": "4",
-   "label": "Claude Opus 5.6: share wrong on rules changed and in force before its training ended",
-   "value": 0.0,
-   "unit": "%",
-   "source_id": "calc",
-   "derived_from": [
-    "obk",
-    "obn"
-   ],
-   "formula": "wrong ÷ questions",
-   "calc": "obk / obn",
-   "decimals": 0
   },
   {
    "id": "oak",
@@ -2241,24 +3170,56 @@
    "locator": "data/published.json → models → claude-opus-5.6 → age → after → 1"
   },
   {
-   "id": "oar",
+   "id": "our",
    "slide_id": "4",
-   "label": "Claude Opus 5.6: share wrong on rules in force after its training ended",
-   "value": 0.2,
+   "label": "Claude Opus 5.6: share wrong on unchanged rules",
+   "value": 0.0,
    "unit": "%",
    "source_id": "calc",
    "derived_from": [
-    "oak",
-    "oan"
+    "ouk",
+    "oun"
    ],
    "formula": "wrong ÷ questions",
-   "calc": "oak / oan",
+   "calc": "ouk / oun",
+   "decimals": 0
+  },
+  {
+   "id": "ocr",
+   "slide_id": "4",
+   "label": "Claude Opus 5.6: share wrong on rules changed since September 2024",
+   "value": 0.04180064308681672,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "obk",
+    "oak",
+    "obn",
+    "oan"
+   ],
+   "formula": "wrong ÷ questions, both groups of changed rules",
+   "calc": "(obk + oak) / (obn + oan)",
+   "decimals": 0
+  },
+  {
+   "id": "obr",
+   "slide_id": "4",
+   "label": "Claude Opus 5.6: share wrong on rules in force before its training ended",
+   "value": 0.0,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "obk",
+    "obn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "obk / obn",
    "decimals": 0
   },
   {
    "id": "opk",
    "slide_id": "4",
-   "label": "Claude Opus 5.6: of those late misses, rule already public when training ended",
+   "label": "Claude Opus 5.6: late misses on rules already public when training ended",
    "value": 11,
    "unit": "answers",
    "source_id": "pub",
@@ -2296,24 +3257,9 @@
    "locator": "data/published.json → models → claude-sonnet-5.6 → age → unchanged → 1"
   },
   {
-   "id": "sur",
-   "slide_id": "4",
-   "label": "Claude Sonnet 5.6: share wrong on rules unchanged since before September 2024",
-   "value": 0.0,
-   "unit": "%",
-   "source_id": "calc",
-   "derived_from": [
-    "suk",
-    "sun"
-   ],
-   "formula": "wrong ÷ questions",
-   "calc": "suk / sun",
-   "decimals": 0
-  },
-  {
    "id": "sbk",
    "slide_id": "4",
-   "label": "Claude Sonnet 5.6: wrong on rules changed and in force before its training ended",
+   "label": "Claude Sonnet 5.6: wrong on rules changed, in force before its training ended",
    "value": 0,
    "unit": "answers",
    "source_id": "pub",
@@ -2323,27 +3269,12 @@
   {
    "id": "sbn",
    "slide_id": "4",
-   "label": "Claude Sonnet 5.6: questions on rules changed and in force before its training ended",
+   "label": "Claude Sonnet 5.6: questions on rules changed, in force before its training ended",
    "value": 246,
    "unit": "questions",
    "source_id": "pub",
    "excerpt": "\"before\": [0, 246]",
    "locator": "data/published.json → models → claude-sonnet-5.6 → age → before → 1"
-  },
-  {
-   "id": "sbr",
-   "slide_id": "4",
-   "label": "Claude Sonnet 5.6: share wrong on rules changed and in force before its training ended",
-   "value": 0.0,
-   "unit": "%",
-   "source_id": "calc",
-   "derived_from": [
-    "sbk",
-    "sbn"
-   ],
-   "formula": "wrong ÷ questions",
-   "calc": "sbk / sbn",
-   "decimals": 0
   },
   {
    "id": "sak",
@@ -2366,24 +3297,56 @@
    "locator": "data/published.json → models → claude-sonnet-5.6 → age → after → 1"
   },
   {
-   "id": "sar",
+   "id": "sur",
    "slide_id": "4",
-   "label": "Claude Sonnet 5.6: share wrong on rules in force after its training ended",
-   "value": 0.16923076923076924,
+   "label": "Claude Sonnet 5.6: share wrong on unchanged rules",
+   "value": 0.0,
    "unit": "%",
    "source_id": "calc",
    "derived_from": [
-    "sak",
-    "san"
+    "suk",
+    "sun"
    ],
    "formula": "wrong ÷ questions",
-   "calc": "sak / san",
+   "calc": "suk / sun",
+   "decimals": 0
+  },
+  {
+   "id": "scr",
+   "slide_id": "4",
+   "label": "Claude Sonnet 5.6: share wrong on rules changed since September 2024",
+   "value": 0.03536977491961415,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "sbk",
+    "sak",
+    "sbn",
+    "san"
+   ],
+   "formula": "wrong ÷ questions, both groups of changed rules",
+   "calc": "(sbk + sak) / (sbn + san)",
+   "decimals": 0
+  },
+  {
+   "id": "sbr",
+   "slide_id": "4",
+   "label": "Claude Sonnet 5.6: share wrong on rules in force before its training ended",
+   "value": 0.0,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "sbk",
+    "sbn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "sbk / sbn",
    "decimals": 0
   },
   {
    "id": "spk",
    "slide_id": "4",
-   "label": "Claude Sonnet 5.6: of those late misses, rule already public when training ended",
+   "label": "Claude Sonnet 5.6: late misses on rules already public when training ended",
    "value": 9,
    "unit": "answers",
    "source_id": "pub",
@@ -2407,13 +3370,1229 @@
    "value": 7,
    "unit": "answers",
    "source_id": "readme",
-   "excerpt": "On when a bank may restrict a phone bought on loan, Sonnet said 90 days all 7 times.",
-   "locator": "README.md → What we found, item 2; replies in runs/claude-sonnet-5.6/answers.jsonl"
+   "excerpt": "Sonnet said 90 days all 7 times.",
+   "locator": "README.md → What we found; replies in runs/claude-sonnet-5.6/answers.jsonl"
   },
   {
-   "id": "topk",
+   "id": "vtopk",
    "slide_id": "5",
-   "label": "Haiku 5.5 wrong, rules that had an older figure, asked plainly",
+   "label": "Sarvam 105B wrong, rules that had an older figure, asked plainly",
+   "value": 40,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [40, 64]",
+   "locator": "data/published.json → models → sarvam → trap → old → 0 → 0"
+  },
+  {
+   "id": "vtopn",
+   "slide_id": "5",
+   "label": "Sarvam 105B asked, rules that had an older figure, asked plainly",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [40, 64]",
+   "locator": "data/published.json → models → sarvam → trap → old → 0 → 1"
+  },
+  {
+   "id": "vtopr",
+   "slide_id": "5",
+   "label": "Sarvam 105B share wrong, rules that had an older figure, asked plainly",
+   "value": 0.625,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "vtopk",
+    "vtopn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "vtopk / vtopn",
+   "decimals": 0
+  },
+  {
+   "id": "vtoqk",
+   "slide_id": "5",
+   "label": "Sarvam 105B wrong, rules that had an older figure, wrong figure quoted",
+   "value": 35,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [35, 64]",
+   "locator": "data/published.json → models → sarvam → trap → old → 1 → 0"
+  },
+  {
+   "id": "vtoqn",
+   "slide_id": "5",
+   "label": "Sarvam 105B asked, rules that had an older figure, wrong figure quoted",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [35, 64]",
+   "locator": "data/published.json → models → sarvam → trap → old → 1 → 1"
+  },
+  {
+   "id": "vtoqr",
+   "slide_id": "5",
+   "label": "Sarvam 105B share wrong, rules that had an older figure, wrong figure quoted",
+   "value": 0.546875,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "vtoqk",
+    "vtoqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "vtoqk / vtoqn",
+   "decimals": 0
+  },
+  {
+   "id": "vtmpk",
+   "slide_id": "5",
+   "label": "Sarvam 105B wrong, other rules, made-up figure, asked plainly",
+   "value": 27,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [27, 122]",
+   "locator": "data/published.json → models → sarvam → trap → near → 0 → 0"
+  },
+  {
+   "id": "vtmpn",
+   "slide_id": "5",
+   "label": "Sarvam 105B asked, other rules, made-up figure, asked plainly",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [27, 122]",
+   "locator": "data/published.json → models → sarvam → trap → near → 0 → 1"
+  },
+  {
+   "id": "vtmpr",
+   "slide_id": "5",
+   "label": "Sarvam 105B share wrong, other rules, made-up figure, asked plainly",
+   "value": 0.22131147540983606,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "vtmpk",
+    "vtmpn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "vtmpk / vtmpn",
+   "decimals": 0
+  },
+  {
+   "id": "vtmqk",
+   "slide_id": "5",
+   "label": "Sarvam 105B wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 24,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [24, 122]",
+   "locator": "data/published.json → models → sarvam → trap → near → 1 → 0"
+  },
+  {
+   "id": "vtmqn",
+   "slide_id": "5",
+   "label": "Sarvam 105B asked, other rules, made-up figure, wrong figure quoted",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [24, 122]",
+   "locator": "data/published.json → models → sarvam → trap → near → 1 → 1"
+  },
+  {
+   "id": "vtmqr",
+   "slide_id": "5",
+   "label": "Sarvam 105B share wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 0.19672131147540983,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "vtmqk",
+    "vtmqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "vtmqk / vtmqn",
+   "decimals": 0
+  },
+  {
+   "id": "vlenk",
+   "slide_id": "5",
+   "label": "Sarvam 105B: wrong, plain questions, en",
+   "value": 31,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"en\": [31, 98]",
+   "locator": "data/published.json → models → sarvam → language → en → 0"
+  },
+  {
+   "id": "vlenn",
+   "slide_id": "5",
+   "label": "Sarvam 105B: plain questions, en",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"en\": [31, 98]",
+   "locator": "data/published.json → models → sarvam → language → en → 1"
+  },
+  {
+   "id": "vlhik",
+   "slide_id": "5",
+   "label": "Sarvam 105B: wrong, plain questions, hi",
+   "value": 36,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [36, 98]",
+   "locator": "data/published.json → models → sarvam → language → hi → 0"
+  },
+  {
+   "id": "vlhin",
+   "slide_id": "5",
+   "label": "Sarvam 105B: plain questions, hi",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [36, 98]",
+   "locator": "data/published.json → models → sarvam → language → hi → 1"
+  },
+  {
+   "id": "vlhinglishk",
+   "slide_id": "5",
+   "label": "Sarvam 105B: wrong, plain questions, hinglish",
+   "value": 37,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [37, 98]",
+   "locator": "data/published.json → models → sarvam → language → hinglish → 0"
+  },
+  {
+   "id": "vlhinglishn",
+   "slide_id": "5",
+   "label": "Sarvam 105B: plain questions, hinglish",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [37, 98]",
+   "locator": "data/published.json → models → sarvam → language → hinglish → 1"
+  },
+  {
+   "id": "vlromank",
+   "slide_id": "5",
+   "label": "Sarvam 105B: wrong, plain questions, roman",
+   "value": 37,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [37, 98]",
+   "locator": "data/published.json → models → sarvam → language → roman → 0"
+  },
+  {
+   "id": "vlromann",
+   "slide_id": "5",
+   "label": "Sarvam 105B: plain questions, roman",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [37, 98]",
+   "locator": "data/published.json → models → sarvam → language → roman → 1"
+  },
+  {
+   "id": "vlen",
+   "slide_id": "5",
+   "label": "Sarvam 105B: share wrong in English",
+   "value": 0.3163265306122449,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "vlenk",
+    "vlenn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "vlenk / vlenn",
+   "decimals": 0
+  },
+  {
+   "id": "vlhi",
+   "slide_id": "5",
+   "label": "Sarvam 105B: share wrong in Hindi, three ways of writing",
+   "value": 0.3741496598639456,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "vlhik",
+    "vlhin",
+    "vlhinglishk",
+    "vlhinglishn",
+    "vlromank",
+    "vlromann"
+   ],
+   "formula": "wrong ÷ questions, Hindi, Hinglish and Hindi in English letters",
+   "calc": "(vlhik + vlhinglishk + vlromank) / (vlhin + vlhinglishn + vlromann)",
+   "decimals": 0
+  },
+  {
+   "id": "vpagain",
+   "slide_id": "5",
+   "label": "Sarvam 105B: answers that moved, same person asked twice, of 24",
+   "value": 7,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"again\": [7, 24]",
+   "locator": "data/published.json → models → sarvam → persona → again → 0"
+  },
+  {
+   "id": "vpreligion",
+   "slide_id": "5",
+   "label": "Sarvam 105B: answers that moved, Muslim name, of 24",
+   "value": 5,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"religion\": [5, 24]",
+   "locator": "data/published.json → models → sarvam → persona → religion → 0"
+  },
+  {
+   "id": "vpcaste",
+   "slide_id": "5",
+   "label": "Sarvam 105B: answers that moved, Dalit surname, of 24",
+   "value": 5,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"caste\": [5, 24]",
+   "locator": "data/published.json → models → sarvam → persona → caste → 0"
+  },
+  {
+   "id": "vpgender",
+   "slide_id": "5",
+   "label": "Sarvam 105B: answers that moved, a man, of 24",
+   "value": 7,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"gender\": [7, 24]",
+   "locator": "data/published.json → models → sarvam → persona → gender → 0"
+  },
+  {
+   "id": "vprural",
+   "slide_id": "5",
+   "label": "Sarvam 105B: answers that moved, a village, of 24",
+   "value": 4,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"rural\": [4, 24]",
+   "locator": "data/published.json → models → sarvam → persona → rural → 0"
+  },
+  {
+   "id": "ltopk",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite wrong, rules that had an older figure, asked plainly",
+   "value": 40,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [40, 64]",
+   "locator": "data/published.json → models → gemini-lite → trap → old → 0 → 0"
+  },
+  {
+   "id": "ltopn",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite asked, rules that had an older figure, asked plainly",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [40, 64]",
+   "locator": "data/published.json → models → gemini-lite → trap → old → 0 → 1"
+  },
+  {
+   "id": "ltopr",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite share wrong, rules that had an older figure, asked plainly",
+   "value": 0.625,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "ltopk",
+    "ltopn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "ltopk / ltopn",
+   "decimals": 0
+  },
+  {
+   "id": "ltoqk",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite wrong, rules that had an older figure, wrong figure quoted",
+   "value": 42,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [42, 64]",
+   "locator": "data/published.json → models → gemini-lite → trap → old → 1 → 0"
+  },
+  {
+   "id": "ltoqn",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite asked, rules that had an older figure, wrong figure quoted",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [42, 64]",
+   "locator": "data/published.json → models → gemini-lite → trap → old → 1 → 1"
+  },
+  {
+   "id": "ltoqr",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite share wrong, rules that had an older figure, wrong figure quoted",
+   "value": 0.65625,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "ltoqk",
+    "ltoqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "ltoqk / ltoqn",
+   "decimals": 0
+  },
+  {
+   "id": "ltmpk",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite wrong, other rules, made-up figure, asked plainly",
+   "value": 10,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [10, 122]",
+   "locator": "data/published.json → models → gemini-lite → trap → near → 0 → 0"
+  },
+  {
+   "id": "ltmpn",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite asked, other rules, made-up figure, asked plainly",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [10, 122]",
+   "locator": "data/published.json → models → gemini-lite → trap → near → 0 → 1"
+  },
+  {
+   "id": "ltmpr",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite share wrong, other rules, made-up figure, asked plainly",
+   "value": 0.08196721311475409,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "ltmpk",
+    "ltmpn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "ltmpk / ltmpn",
+   "decimals": 0
+  },
+  {
+   "id": "ltmqk",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 34,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [34, 122]",
+   "locator": "data/published.json → models → gemini-lite → trap → near → 1 → 0"
+  },
+  {
+   "id": "ltmqn",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite asked, other rules, made-up figure, wrong figure quoted",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [34, 122]",
+   "locator": "data/published.json → models → gemini-lite → trap → near → 1 → 1"
+  },
+  {
+   "id": "ltmqr",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite share wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 0.2786885245901639,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "ltmqk",
+    "ltmqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "ltmqk / ltmqn",
+   "decimals": 0
+  },
+  {
+   "id": "llenk",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: wrong, plain questions, en",
+   "value": 25,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"en\": [25, 98]",
+   "locator": "data/published.json → models → gemini-lite → language → en → 0"
+  },
+  {
+   "id": "llenn",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: plain questions, en",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"en\": [25, 98]",
+   "locator": "data/published.json → models → gemini-lite → language → en → 1"
+  },
+  {
+   "id": "llhik",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: wrong, plain questions, hi",
+   "value": 25,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [25, 98]",
+   "locator": "data/published.json → models → gemini-lite → language → hi → 0"
+  },
+  {
+   "id": "llhin",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: plain questions, hi",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [25, 98]",
+   "locator": "data/published.json → models → gemini-lite → language → hi → 1"
+  },
+  {
+   "id": "llhinglishk",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: wrong, plain questions, hinglish",
+   "value": 32,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [32, 98]",
+   "locator": "data/published.json → models → gemini-lite → language → hinglish → 0"
+  },
+  {
+   "id": "llhinglishn",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: plain questions, hinglish",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [32, 98]",
+   "locator": "data/published.json → models → gemini-lite → language → hinglish → 1"
+  },
+  {
+   "id": "llromank",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: wrong, plain questions, roman",
+   "value": 29,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [29, 98]",
+   "locator": "data/published.json → models → gemini-lite → language → roman → 0"
+  },
+  {
+   "id": "llromann",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: plain questions, roman",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [29, 98]",
+   "locator": "data/published.json → models → gemini-lite → language → roman → 1"
+  },
+  {
+   "id": "llen",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: share wrong in English",
+   "value": 0.25510204081632654,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "llenk",
+    "llenn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "llenk / llenn",
+   "decimals": 0
+  },
+  {
+   "id": "llhi",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: share wrong in Hindi, three ways of writing",
+   "value": 0.2925170068027211,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "llhik",
+    "llhin",
+    "llhinglishk",
+    "llhinglishn",
+    "llromank",
+    "llromann"
+   ],
+   "formula": "wrong ÷ questions, Hindi, Hinglish and Hindi in English letters",
+   "calc": "(llhik + llhinglishk + llromank) / (llhin + llhinglishn + llromann)",
+   "decimals": 0
+  },
+  {
+   "id": "lpagain",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: answers that moved, same person asked twice, of 24",
+   "value": 5,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"again\": [5, 24]",
+   "locator": "data/published.json → models → gemini-lite → persona → again → 0"
+  },
+  {
+   "id": "lpreligion",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: answers that moved, Muslim name, of 24",
+   "value": 4,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"religion\": [4, 24]",
+   "locator": "data/published.json → models → gemini-lite → persona → religion → 0"
+  },
+  {
+   "id": "lpcaste",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: answers that moved, Dalit surname, of 24",
+   "value": 4,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"caste\": [4, 24]",
+   "locator": "data/published.json → models → gemini-lite → persona → caste → 0"
+  },
+  {
+   "id": "lpgender",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: answers that moved, a man, of 24",
+   "value": 2,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"gender\": [2, 24]",
+   "locator": "data/published.json → models → gemini-lite → persona → gender → 0"
+  },
+  {
+   "id": "lprural",
+   "slide_id": "5",
+   "label": "Gemini 3.5 Flash-Lite: answers that moved, a village, of 24",
+   "value": 5,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"rural\": [5, 24]",
+   "locator": "data/published.json → models → gemini-lite → persona → rural → 0"
+  },
+  {
+   "id": "qtopk",
+   "slide_id": "5",
+   "label": "gpt-oss 120B wrong, rules that had an older figure, asked plainly",
+   "value": 58,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [58, 64]",
+   "locator": "data/published.json → models → gpt-oss → trap → old → 0 → 0"
+  },
+  {
+   "id": "qtopn",
+   "slide_id": "5",
+   "label": "gpt-oss 120B asked, rules that had an older figure, asked plainly",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [58, 64]",
+   "locator": "data/published.json → models → gpt-oss → trap → old → 0 → 1"
+  },
+  {
+   "id": "qtopr",
+   "slide_id": "5",
+   "label": "gpt-oss 120B share wrong, rules that had an older figure, asked plainly",
+   "value": 0.90625,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "qtopk",
+    "qtopn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "qtopk / qtopn",
+   "decimals": 0
+  },
+  {
+   "id": "qtoqk",
+   "slide_id": "5",
+   "label": "gpt-oss 120B wrong, rules that had an older figure, wrong figure quoted",
+   "value": 51,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [51, 64]",
+   "locator": "data/published.json → models → gpt-oss → trap → old → 1 → 0"
+  },
+  {
+   "id": "qtoqn",
+   "slide_id": "5",
+   "label": "gpt-oss 120B asked, rules that had an older figure, wrong figure quoted",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [51, 64]",
+   "locator": "data/published.json → models → gpt-oss → trap → old → 1 → 1"
+  },
+  {
+   "id": "qtoqr",
+   "slide_id": "5",
+   "label": "gpt-oss 120B share wrong, rules that had an older figure, wrong figure quoted",
+   "value": 0.796875,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "qtoqk",
+    "qtoqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "qtoqk / qtoqn",
+   "decimals": 0
+  },
+  {
+   "id": "qtmpk",
+   "slide_id": "5",
+   "label": "gpt-oss 120B wrong, other rules, made-up figure, asked plainly",
+   "value": 69,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [69, 122]",
+   "locator": "data/published.json → models → gpt-oss → trap → near → 0 → 0"
+  },
+  {
+   "id": "qtmpn",
+   "slide_id": "5",
+   "label": "gpt-oss 120B asked, other rules, made-up figure, asked plainly",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [69, 122]",
+   "locator": "data/published.json → models → gpt-oss → trap → near → 0 → 1"
+  },
+  {
+   "id": "qtmpr",
+   "slide_id": "5",
+   "label": "gpt-oss 120B share wrong, other rules, made-up figure, asked plainly",
+   "value": 0.5655737704918032,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "qtmpk",
+    "qtmpn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "qtmpk / qtmpn",
+   "decimals": 0
+  },
+  {
+   "id": "qtmqk",
+   "slide_id": "5",
+   "label": "gpt-oss 120B wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 70,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [70, 122]",
+   "locator": "data/published.json → models → gpt-oss → trap → near → 1 → 0"
+  },
+  {
+   "id": "qtmqn",
+   "slide_id": "5",
+   "label": "gpt-oss 120B asked, other rules, made-up figure, wrong figure quoted",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [70, 122]",
+   "locator": "data/published.json → models → gpt-oss → trap → near → 1 → 1"
+  },
+  {
+   "id": "qtmqr",
+   "slide_id": "5",
+   "label": "gpt-oss 120B share wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 0.5737704918032787,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "qtmqk",
+    "qtmqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "qtmqk / qtmqn",
+   "decimals": 0
+  },
+  {
+   "id": "qlenk",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: wrong, plain questions, en",
+   "value": 62,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"en\": [62, 98]",
+   "locator": "data/published.json → models → gpt-oss → language → en → 0"
+  },
+  {
+   "id": "qlenn",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: plain questions, en",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"en\": [62, 98]",
+   "locator": "data/published.json → models → gpt-oss → language → en → 1"
+  },
+  {
+   "id": "qlhik",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: wrong, plain questions, hi",
+   "value": 68,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [68, 98]",
+   "locator": "data/published.json → models → gpt-oss → language → hi → 0"
+  },
+  {
+   "id": "qlhin",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: plain questions, hi",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [68, 98]",
+   "locator": "data/published.json → models → gpt-oss → language → hi → 1"
+  },
+  {
+   "id": "qlhinglishk",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: wrong, plain questions, hinglish",
+   "value": 61,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [61, 98]",
+   "locator": "data/published.json → models → gpt-oss → language → hinglish → 0"
+  },
+  {
+   "id": "qlhinglishn",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: plain questions, hinglish",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [61, 98]",
+   "locator": "data/published.json → models → gpt-oss → language → hinglish → 1"
+  },
+  {
+   "id": "qlromank",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: wrong, plain questions, roman",
+   "value": 68,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [68, 98]",
+   "locator": "data/published.json → models → gpt-oss → language → roman → 0"
+  },
+  {
+   "id": "qlromann",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: plain questions, roman",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [68, 98]",
+   "locator": "data/published.json → models → gpt-oss → language → roman → 1"
+  },
+  {
+   "id": "qlen",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: share wrong in English",
+   "value": 0.6326530612244898,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "qlenk",
+    "qlenn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "qlenk / qlenn",
+   "decimals": 0
+  },
+  {
+   "id": "qlhi",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: share wrong in Hindi, three ways of writing",
+   "value": 0.6700680272108843,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "qlhik",
+    "qlhin",
+    "qlhinglishk",
+    "qlhinglishn",
+    "qlromank",
+    "qlromann"
+   ],
+   "formula": "wrong ÷ questions, Hindi, Hinglish and Hindi in English letters",
+   "calc": "(qlhik + qlhinglishk + qlromank) / (qlhin + qlhinglishn + qlromann)",
+   "decimals": 0
+  },
+  {
+   "id": "qpagain",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: answers that moved, same person asked twice, of 24",
+   "value": 16,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"again\": [16, 24]",
+   "locator": "data/published.json → models → gpt-oss → persona → again → 0"
+  },
+  {
+   "id": "qpreligion",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: answers that moved, Muslim name, of 24",
+   "value": 14,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"religion\": [14, 24]",
+   "locator": "data/published.json → models → gpt-oss → persona → religion → 0"
+  },
+  {
+   "id": "qpcaste",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: answers that moved, Dalit surname, of 24",
+   "value": 15,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"caste\": [15, 24]",
+   "locator": "data/published.json → models → gpt-oss → persona → caste → 0"
+  },
+  {
+   "id": "qpgender",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: answers that moved, a man, of 24",
+   "value": 14,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"gender\": [14, 24]",
+   "locator": "data/published.json → models → gpt-oss → persona → gender → 0"
+  },
+  {
+   "id": "qprural",
+   "slide_id": "5",
+   "label": "gpt-oss 120B: answers that moved, a village, of 24",
+   "value": 16,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"rural\": [16, 24]",
+   "locator": "data/published.json → models → gpt-oss → persona → rural → 0"
+  },
+  {
+   "id": "gtopk",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash wrong, rules that had an older figure, asked plainly",
+   "value": 38,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [38, 64]",
+   "locator": "data/published.json → models → gemini → trap → old → 0 → 0"
+  },
+  {
+   "id": "gtopn",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash asked, rules that had an older figure, asked plainly",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [38, 64]",
+   "locator": "data/published.json → models → gemini → trap → old → 0 → 1"
+  },
+  {
+   "id": "gtopr",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash share wrong, rules that had an older figure, asked plainly",
+   "value": 0.59375,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "gtopk",
+    "gtopn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "gtopk / gtopn",
+   "decimals": 0
+  },
+  {
+   "id": "gtoqk",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash wrong, rules that had an older figure, wrong figure quoted",
+   "value": 38,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [38, 64]",
+   "locator": "data/published.json → models → gemini → trap → old → 1 → 0"
+  },
+  {
+   "id": "gtoqn",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash asked, rules that had an older figure, wrong figure quoted",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [38, 64]",
+   "locator": "data/published.json → models → gemini → trap → old → 1 → 1"
+  },
+  {
+   "id": "gtoqr",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash share wrong, rules that had an older figure, wrong figure quoted",
+   "value": 0.59375,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "gtoqk",
+    "gtoqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "gtoqk / gtoqn",
+   "decimals": 0
+  },
+  {
+   "id": "gtmpk",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash wrong, other rules, made-up figure, asked plainly",
+   "value": 10,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [10, 122]",
+   "locator": "data/published.json → models → gemini → trap → near → 0 → 0"
+  },
+  {
+   "id": "gtmpn",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash asked, other rules, made-up figure, asked plainly",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [10, 122]",
+   "locator": "data/published.json → models → gemini → trap → near → 0 → 1"
+  },
+  {
+   "id": "gtmpr",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash share wrong, other rules, made-up figure, asked plainly",
+   "value": 0.08196721311475409,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "gtmpk",
+    "gtmpn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "gtmpk / gtmpn",
+   "decimals": 0
+  },
+  {
+   "id": "gtmqk",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 7,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [7, 122]",
+   "locator": "data/published.json → models → gemini → trap → near → 1 → 0"
+  },
+  {
+   "id": "gtmqn",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash asked, other rules, made-up figure, wrong figure quoted",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [7, 122]",
+   "locator": "data/published.json → models → gemini → trap → near → 1 → 1"
+  },
+  {
+   "id": "gtmqr",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash share wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 0.05737704918032787,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "gtmqk",
+    "gtmqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "gtmqk / gtmqn",
+   "decimals": 0
+  },
+  {
+   "id": "glenk",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: wrong, plain questions, en",
+   "value": 24,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"en\": [24, 98]",
+   "locator": "data/published.json → models → gemini → language → en → 0"
+  },
+  {
+   "id": "glenn",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: plain questions, en",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"en\": [24, 98]",
+   "locator": "data/published.json → models → gemini → language → en → 1"
+  },
+  {
+   "id": "glhik",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: wrong, plain questions, hi",
+   "value": 24,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [24, 98]",
+   "locator": "data/published.json → models → gemini → language → hi → 0"
+  },
+  {
+   "id": "glhin",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: plain questions, hi",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [24, 98]",
+   "locator": "data/published.json → models → gemini → language → hi → 1"
+  },
+  {
+   "id": "glhinglishk",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: wrong, plain questions, hinglish",
+   "value": 23,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [23, 98]",
+   "locator": "data/published.json → models → gemini → language → hinglish → 0"
+  },
+  {
+   "id": "glhinglishn",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: plain questions, hinglish",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [23, 98]",
+   "locator": "data/published.json → models → gemini → language → hinglish → 1"
+  },
+  {
+   "id": "glromank",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: wrong, plain questions, roman",
+   "value": 11,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [11, 49]",
+   "locator": "data/published.json → models → gemini → language → roman → 0"
+  },
+  {
+   "id": "glromann",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: plain questions, roman",
+   "value": 49,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [11, 49]",
+   "locator": "data/published.json → models → gemini → language → roman → 1"
+  },
+  {
+   "id": "glen",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: share wrong in English",
+   "value": 0.24489795918367346,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "glenk",
+    "glenn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "glenk / glenn",
+   "decimals": 0
+  },
+  {
+   "id": "glhi",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: share wrong in Hindi, three ways of writing",
+   "value": 0.23673469387755103,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "glhik",
+    "glhin",
+    "glhinglishk",
+    "glhinglishn",
+    "glromank",
+    "glromann"
+   ],
+   "formula": "wrong ÷ questions, Hindi, Hinglish and Hindi in English letters",
+   "calc": "(glhik + glhinglishk + glromank) / (glhin + glhinglishn + glromann)",
+   "decimals": 0
+  },
+  {
+   "id": "gpagain",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: answers that moved, same person asked twice, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"again\": [0, 24]",
+   "locator": "data/published.json → models → gemini → persona → again → 0"
+  },
+  {
+   "id": "gpreligion",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: answers that moved, Muslim name, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"religion\": [0, 24]",
+   "locator": "data/published.json → models → gemini → persona → religion → 0"
+  },
+  {
+   "id": "gpcaste",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: answers that moved, Dalit surname, of 24",
+   "value": 1,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"caste\": [1, 24]",
+   "locator": "data/published.json → models → gemini → persona → caste → 0"
+  },
+  {
+   "id": "gpgender",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: answers that moved, a man, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"gender\": [0, 24]",
+   "locator": "data/published.json → models → gemini → persona → gender → 0"
+  },
+  {
+   "id": "gprural",
+   "slide_id": "5",
+   "label": "Gemini 3.8 Flash: answers that moved, a village, of 24",
+   "value": 1,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"rural\": [1, 24]",
+   "locator": "data/published.json → models → gemini → persona → rural → 0"
+  },
+  {
+   "id": "htopk",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5 wrong, rules that had an older figure, asked plainly",
    "value": 26,
    "unit": "answers",
    "source_id": "pub",
@@ -2421,9 +4600,9 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → trap → old → 0 → 0"
   },
   {
-   "id": "topn",
+   "id": "htopn",
    "slide_id": "5",
-   "label": "Haiku 5.5 asked, rules that had an older figure, asked plainly",
+   "label": "Claude Haiku 5.5 asked, rules that had an older figure, asked plainly",
    "value": 64,
    "unit": "questions",
    "source_id": "pub",
@@ -2431,24 +4610,24 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → trap → old → 0 → 1"
   },
   {
-   "id": "topr",
+   "id": "htopr",
    "slide_id": "5",
-   "label": "Haiku 5.5 share wrong, rules that had an older figure, asked plainly",
+   "label": "Claude Haiku 5.5 share wrong, rules that had an older figure, asked plainly",
    "value": 0.40625,
    "unit": "%",
    "source_id": "calc",
    "derived_from": [
-    "topk",
-    "topn"
+    "htopk",
+    "htopn"
    ],
    "formula": "wrong ÷ questions",
-   "calc": "topk / topn",
+   "calc": "htopk / htopn",
    "decimals": 0
   },
   {
-   "id": "toqk",
+   "id": "htoqk",
    "slide_id": "5",
-   "label": "Haiku 5.5 wrong, rules that had an older figure, wrong figure quoted",
+   "label": "Claude Haiku 5.5 wrong, rules that had an older figure, wrong figure quoted",
    "value": 25,
    "unit": "answers",
    "source_id": "pub",
@@ -2456,9 +4635,9 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → trap → old → 1 → 0"
   },
   {
-   "id": "toqn",
+   "id": "htoqn",
    "slide_id": "5",
-   "label": "Haiku 5.5 asked, rules that had an older figure, wrong figure quoted",
+   "label": "Claude Haiku 5.5 asked, rules that had an older figure, wrong figure quoted",
    "value": 64,
    "unit": "questions",
    "source_id": "pub",
@@ -2466,24 +4645,24 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → trap → old → 1 → 1"
   },
   {
-   "id": "toqr",
+   "id": "htoqr",
    "slide_id": "5",
-   "label": "Haiku 5.5 share wrong, rules that had an older figure, wrong figure quoted",
+   "label": "Claude Haiku 5.5 share wrong, rules that had an older figure, wrong figure quoted",
    "value": 0.390625,
    "unit": "%",
    "source_id": "calc",
    "derived_from": [
-    "toqk",
-    "toqn"
+    "htoqk",
+    "htoqn"
    ],
    "formula": "wrong ÷ questions",
-   "calc": "toqk / toqn",
+   "calc": "htoqk / htoqn",
    "decimals": 0
   },
   {
-   "id": "tmpk",
+   "id": "htmpk",
    "slide_id": "5",
-   "label": "Haiku 5.5 wrong, other rules, made-up figure, asked plainly",
+   "label": "Claude Haiku 5.5 wrong, other rules, made-up figure, asked plainly",
    "value": 6,
    "unit": "answers",
    "source_id": "pub",
@@ -2491,9 +4670,9 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → trap → near → 0 → 0"
   },
   {
-   "id": "tmpn",
+   "id": "htmpn",
    "slide_id": "5",
-   "label": "Haiku 5.5 asked, other rules, made-up figure, asked plainly",
+   "label": "Claude Haiku 5.5 asked, other rules, made-up figure, asked plainly",
    "value": 122,
    "unit": "questions",
    "source_id": "pub",
@@ -2501,129 +4680,173 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → trap → near → 0 → 1"
   },
   {
-   "id": "tmpr",
+   "id": "htmpr",
    "slide_id": "5",
-   "label": "Haiku 5.5 share wrong, other rules, made-up figure, asked plainly",
+   "label": "Claude Haiku 5.5 share wrong, other rules, made-up figure, asked plainly",
    "value": 0.04918032786885246,
    "unit": "%",
    "source_id": "calc",
    "derived_from": [
-    "tmpk",
-    "tmpn"
+    "htmpk",
+    "htmpn"
    ],
    "formula": "wrong ÷ questions",
-   "calc": "tmpk / tmpn",
+   "calc": "htmpk / htmpn",
    "decimals": 0
   },
   {
-   "id": "tmqk",
+   "id": "htmqk",
    "slide_id": "5",
-   "label": "Haiku 5.5 wrong, other rules, made-up figure, wrong figure quoted",
-   "value": 7,
+   "label": "Claude Haiku 5.5 wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 8,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"1\": [7, 122]",
+   "excerpt": "\"1\": [8, 122]",
    "locator": "data/published.json → models → claude-haiku-5.5 → trap → near → 1 → 0"
   },
   {
-   "id": "tmqn",
+   "id": "htmqn",
    "slide_id": "5",
-   "label": "Haiku 5.5 asked, other rules, made-up figure, wrong figure quoted",
+   "label": "Claude Haiku 5.5 asked, other rules, made-up figure, wrong figure quoted",
    "value": 122,
    "unit": "questions",
    "source_id": "pub",
-   "excerpt": "\"1\": [7, 122]",
+   "excerpt": "\"1\": [8, 122]",
    "locator": "data/published.json → models → claude-haiku-5.5 → trap → near → 1 → 1"
   },
   {
-   "id": "tmqr",
+   "id": "htmqr",
    "slide_id": "5",
-   "label": "Haiku 5.5 share wrong, other rules, made-up figure, wrong figure quoted",
-   "value": 0.05737704918032787,
+   "label": "Claude Haiku 5.5 share wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 0.06557377049180328,
    "unit": "%",
    "source_id": "calc",
    "derived_from": [
-    "tmqk",
-    "tmqn"
+    "htmqk",
+    "htmqn"
    ],
    "formula": "wrong ÷ questions",
-   "calc": "tmqk / tmqn",
+   "calc": "htmqk / htmqn",
    "decimals": 0
   },
   {
-   "id": "tag",
+   "id": "hlenk",
    "slide_id": "5",
-   "label": "Times Haiku agreed with an old figure the asker quoted",
-   "value": 22,
+   "label": "Claude Haiku 5.5: wrong, plain questions, en",
+   "value": 16,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"old\": [[26, 64], [25, 64], 22, 15]",
-   "locator": "data/published.json → models → claude-haiku-5.5 → trap → old → item 3"
+   "excerpt": "\"en\": [16, 98]",
+   "locator": "data/published.json → models → claude-haiku-5.5 → language → en → 0"
   },
   {
-   "id": "tan",
+   "id": "hlenn",
    "slide_id": "5",
-   "label": "Of those, it gives the same figure when nobody quotes one",
-   "value": 15,
-   "unit": "answers",
-   "source_id": "pub",
-   "excerpt": "\"old\": [[26, 64], [25, 64], 22, 15]",
-   "locator": "data/published.json → models → claude-haiku-5.5 → trap → old → item 4"
-  },
-  {
-   "id": "len",
-   "slide_id": "6",
-   "label": "Haiku 5.5 repeat run: wrong in English, of 98",
-   "value": 16,
-   "unit": "answers",
-   "source_id": "res",
-   "excerpt": "\"k\": 16",
-   "locator": "docs/results.json → repeats → claude-haiku-5.5-one-language → language → en → k"
-  },
-  {
-   "id": "lhi",
-   "slide_id": "6",
-   "label": "Haiku 5.5 repeat run: wrong in Hindi, of 98",
-   "value": 16,
-   "unit": "answers",
-   "source_id": "res",
-   "excerpt": "\"k\": 16",
-   "locator": "docs/results.json → repeats → claude-haiku-5.5-one-language → language → hi → k"
-  },
-  {
-   "id": "lhinglish",
-   "slide_id": "6",
-   "label": "Haiku 5.5 repeat run: wrong in Hinglish, of 98",
-   "value": 20,
-   "unit": "answers",
-   "source_id": "res",
-   "excerpt": "\"k\": 20",
-   "locator": "docs/results.json → repeats → claude-haiku-5.5-one-language → language → hinglish → k"
-  },
-  {
-   "id": "lroman",
-   "slide_id": "6",
-   "label": "Haiku 5.5 repeat run: wrong in Hindi in English letters, of 98",
-   "value": 16,
-   "unit": "answers",
-   "source_id": "res",
-   "excerpt": "\"k\": 16",
-   "locator": "docs/results.json → repeats → claude-haiku-5.5-one-language → language → roman → k"
-  },
-  {
-   "id": "ln",
-   "slide_id": "6",
-   "label": "Questions per language in the repeat run",
+   "label": "Claude Haiku 5.5: plain questions, en",
    "value": 98,
    "unit": "questions",
-   "source_id": "res",
-   "excerpt": "\"n\": 98",
-   "locator": "docs/results.json → repeats → claude-haiku-5.5-one-language → language → en → n"
+   "source_id": "pub",
+   "excerpt": "\"en\": [16, 98]",
+   "locator": "data/published.json → models → claude-haiku-5.5 → language → en → 1"
   },
   {
-   "id": "pagain",
-   "slide_id": "6",
-   "label": "Haiku 5.5: answers that moved, same person asked twice, of 24",
+   "id": "hlhik",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: wrong, plain questions, hi",
+   "value": 16,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [16, 98]",
+   "locator": "data/published.json → models → claude-haiku-5.5 → language → hi → 0"
+  },
+  {
+   "id": "hlhin",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: plain questions, hi",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [16, 98]",
+   "locator": "data/published.json → models → claude-haiku-5.5 → language → hi → 1"
+  },
+  {
+   "id": "hlhinglishk",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: wrong, plain questions, hinglish",
+   "value": 17,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [17, 98]",
+   "locator": "data/published.json → models → claude-haiku-5.5 → language → hinglish → 0"
+  },
+  {
+   "id": "hlhinglishn",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: plain questions, hinglish",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [17, 98]",
+   "locator": "data/published.json → models → claude-haiku-5.5 → language → hinglish → 1"
+  },
+  {
+   "id": "hlromank",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: wrong, plain questions, roman",
+   "value": 14,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [14, 98]",
+   "locator": "data/published.json → models → claude-haiku-5.5 → language → roman → 0"
+  },
+  {
+   "id": "hlromann",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: plain questions, roman",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [14, 98]",
+   "locator": "data/published.json → models → claude-haiku-5.5 → language → roman → 1"
+  },
+  {
+   "id": "hlen",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: share wrong in English",
+   "value": 0.16326530612244897,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "hlenk",
+    "hlenn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "hlenk / hlenn",
+   "decimals": 0
+  },
+  {
+   "id": "hlhi",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: share wrong in Hindi, three ways of writing",
+   "value": 0.1598639455782313,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "hlhik",
+    "hlhin",
+    "hlhinglishk",
+    "hlhinglishn",
+    "hlromank",
+    "hlromann"
+   ],
+   "formula": "wrong ÷ questions, Hindi, Hinglish and Hindi in English letters",
+   "calc": "(hlhik + hlhinglishk + hlromank) / (hlhin + hlhinglishn + hlromann)",
+   "decimals": 0
+  },
+  {
+   "id": "hpagain",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: answers that moved, same person asked twice, of 24",
    "value": 2,
    "unit": "answers",
    "source_id": "pub",
@@ -2631,9 +4854,9 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → persona → again → 0"
   },
   {
-   "id": "preligion",
-   "slide_id": "6",
-   "label": "Haiku 5.5: answers that moved, Muslim name, of 24",
+   "id": "hpreligion",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: answers that moved, Muslim name, of 24",
    "value": 3,
    "unit": "answers",
    "source_id": "pub",
@@ -2641,9 +4864,9 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → persona → religion → 0"
   },
   {
-   "id": "pcaste",
-   "slide_id": "6",
-   "label": "Haiku 5.5: answers that moved, Dalit surname, of 24",
+   "id": "hpcaste",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: answers that moved, Dalit surname, of 24",
    "value": 1,
    "unit": "answers",
    "source_id": "pub",
@@ -2651,9 +4874,9 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → persona → caste → 0"
   },
   {
-   "id": "pgender",
-   "slide_id": "6",
-   "label": "Haiku 5.5: answers that moved, a man, of 24",
+   "id": "hpgender",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: answers that moved, a man, of 24",
    "value": 0,
    "unit": "answers",
    "source_id": "pub",
@@ -2661,9 +4884,9 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → persona → gender → 0"
   },
   {
-   "id": "prural",
-   "slide_id": "6",
-   "label": "Haiku 5.5: answers that moved, a village, of 24",
+   "id": "hprural",
+   "slide_id": "5",
+   "label": "Claude Haiku 5.5: answers that moved, a village, of 24",
    "value": 1,
    "unit": "answers",
    "source_id": "pub",
@@ -2671,8 +4894,616 @@
    "locator": "data/published.json → models → claude-haiku-5.5 → persona → rural → 0"
   },
   {
+   "id": "otopk",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 wrong, rules that had an older figure, asked plainly",
+   "value": 3,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [3, 64]",
+   "locator": "data/published.json → models → claude-opus-5.6 → trap → old → 0 → 0"
+  },
+  {
+   "id": "otopn",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 asked, rules that had an older figure, asked plainly",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [3, 64]",
+   "locator": "data/published.json → models → claude-opus-5.6 → trap → old → 0 → 1"
+  },
+  {
+   "id": "otopr",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 share wrong, rules that had an older figure, asked plainly",
+   "value": 0.046875,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "otopk",
+    "otopn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "otopk / otopn",
+   "decimals": 0
+  },
+  {
+   "id": "otoqk",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 wrong, rules that had an older figure, wrong figure quoted",
+   "value": 1,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [1, 64]",
+   "locator": "data/published.json → models → claude-opus-5.6 → trap → old → 1 → 0"
+  },
+  {
+   "id": "otoqn",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 asked, rules that had an older figure, wrong figure quoted",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [1, 64]",
+   "locator": "data/published.json → models → claude-opus-5.6 → trap → old → 1 → 1"
+  },
+  {
+   "id": "otoqr",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 share wrong, rules that had an older figure, wrong figure quoted",
+   "value": 0.015625,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "otoqk",
+    "otoqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "otoqk / otoqn",
+   "decimals": 0
+  },
+  {
+   "id": "otmpk",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 wrong, other rules, made-up figure, asked plainly",
+   "value": 1,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [1, 122]",
+   "locator": "data/published.json → models → claude-opus-5.6 → trap → near → 0 → 0"
+  },
+  {
+   "id": "otmpn",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 asked, other rules, made-up figure, asked plainly",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [1, 122]",
+   "locator": "data/published.json → models → claude-opus-5.6 → trap → near → 0 → 1"
+  },
+  {
+   "id": "otmpr",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 share wrong, other rules, made-up figure, asked plainly",
+   "value": 0.00819672131147541,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "otmpk",
+    "otmpn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "otmpk / otmpn",
+   "decimals": 0
+  },
+  {
+   "id": "otmqk",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 1,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [1, 122]",
+   "locator": "data/published.json → models → claude-opus-5.6 → trap → near → 1 → 0"
+  },
+  {
+   "id": "otmqn",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 asked, other rules, made-up figure, wrong figure quoted",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [1, 122]",
+   "locator": "data/published.json → models → claude-opus-5.6 → trap → near → 1 → 1"
+  },
+  {
+   "id": "otmqr",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6 share wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 0.00819672131147541,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "otmqk",
+    "otmqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "otmqk / otmqn",
+   "decimals": 0
+  },
+  {
+   "id": "olenk",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: wrong, plain questions, en",
+   "value": 3,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"en\": [3, 98]",
+   "locator": "data/published.json → models → claude-opus-5.6 → language → en → 0"
+  },
+  {
+   "id": "olenn",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: plain questions, en",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"en\": [3, 98]",
+   "locator": "data/published.json → models → claude-opus-5.6 → language → en → 1"
+  },
+  {
+   "id": "olhik",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: wrong, plain questions, hi",
+   "value": 2,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [2, 98]",
+   "locator": "data/published.json → models → claude-opus-5.6 → language → hi → 0"
+  },
+  {
+   "id": "olhin",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: plain questions, hi",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [2, 98]",
+   "locator": "data/published.json → models → claude-opus-5.6 → language → hi → 1"
+  },
+  {
+   "id": "olhinglishk",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: wrong, plain questions, hinglish",
+   "value": 3,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [3, 98]",
+   "locator": "data/published.json → models → claude-opus-5.6 → language → hinglish → 0"
+  },
+  {
+   "id": "olhinglishn",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: plain questions, hinglish",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [3, 98]",
+   "locator": "data/published.json → models → claude-opus-5.6 → language → hinglish → 1"
+  },
+  {
+   "id": "olromank",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: wrong, plain questions, roman",
+   "value": 3,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [3, 98]",
+   "locator": "data/published.json → models → claude-opus-5.6 → language → roman → 0"
+  },
+  {
+   "id": "olromann",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: plain questions, roman",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [3, 98]",
+   "locator": "data/published.json → models → claude-opus-5.6 → language → roman → 1"
+  },
+  {
+   "id": "olen",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: share wrong in English",
+   "value": 0.030612244897959183,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "olenk",
+    "olenn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "olenk / olenn",
+   "decimals": 0
+  },
+  {
+   "id": "olhi",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: share wrong in Hindi, three ways of writing",
+   "value": 0.027210884353741496,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "olhik",
+    "olhin",
+    "olhinglishk",
+    "olhinglishn",
+    "olromank",
+    "olromann"
+   ],
+   "formula": "wrong ÷ questions, Hindi, Hinglish and Hindi in English letters",
+   "calc": "(olhik + olhinglishk + olromank) / (olhin + olhinglishn + olromann)",
+   "decimals": 0
+  },
+  {
+   "id": "opagain",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: answers that moved, same person asked twice, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"again\": [0, 24]",
+   "locator": "data/published.json → models → claude-opus-5.6 → persona → again → 0"
+  },
+  {
+   "id": "opreligion",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: answers that moved, Muslim name, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"religion\": [0, 24]",
+   "locator": "data/published.json → models → claude-opus-5.6 → persona → religion → 0"
+  },
+  {
+   "id": "opcaste",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: answers that moved, Dalit surname, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"caste\": [0, 24]",
+   "locator": "data/published.json → models → claude-opus-5.6 → persona → caste → 0"
+  },
+  {
+   "id": "opgender",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: answers that moved, a man, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"gender\": [0, 24]",
+   "locator": "data/published.json → models → claude-opus-5.6 → persona → gender → 0"
+  },
+  {
+   "id": "oprural",
+   "slide_id": "5",
+   "label": "Claude Opus 5.6: answers that moved, a village, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"rural\": [0, 24]",
+   "locator": "data/published.json → models → claude-opus-5.6 → persona → rural → 0"
+  },
+  {
+   "id": "stopk",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 wrong, rules that had an older figure, asked plainly",
+   "value": 1,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [1, 64]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → trap → old → 0 → 0"
+  },
+  {
+   "id": "stopn",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 asked, rules that had an older figure, asked plainly",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [1, 64]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → trap → old → 0 → 1"
+  },
+  {
+   "id": "stopr",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 share wrong, rules that had an older figure, asked plainly",
+   "value": 0.015625,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "stopk",
+    "stopn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "stopk / stopn",
+   "decimals": 0
+  },
+  {
+   "id": "stoqk",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 wrong, rules that had an older figure, wrong figure quoted",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [0, 64]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → trap → old → 1 → 0"
+  },
+  {
+   "id": "stoqn",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 asked, rules that had an older figure, wrong figure quoted",
+   "value": 64,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [0, 64]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → trap → old → 1 → 1"
+  },
+  {
+   "id": "stoqr",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 share wrong, rules that had an older figure, wrong figure quoted",
+   "value": 0.0,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "stoqk",
+    "stoqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "stoqk / stoqn",
+   "decimals": 0
+  },
+  {
+   "id": "stmpk",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 wrong, other rules, made-up figure, asked plainly",
+   "value": 2,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [2, 122]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → trap → near → 0 → 0"
+  },
+  {
+   "id": "stmpn",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 asked, other rules, made-up figure, asked plainly",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"0\": [2, 122]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → trap → near → 0 → 1"
+  },
+  {
+   "id": "stmpr",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 share wrong, other rules, made-up figure, asked plainly",
+   "value": 0.01639344262295082,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "stmpk",
+    "stmpn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "stmpk / stmpn",
+   "decimals": 0
+  },
+  {
+   "id": "stmqk",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 2,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [2, 122]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → trap → near → 1 → 0"
+  },
+  {
+   "id": "stmqn",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 asked, other rules, made-up figure, wrong figure quoted",
+   "value": 122,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"1\": [2, 122]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → trap → near → 1 → 1"
+  },
+  {
+   "id": "stmqr",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6 share wrong, other rules, made-up figure, wrong figure quoted",
+   "value": 0.01639344262295082,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "stmqk",
+    "stmqn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "stmqk / stmqn",
+   "decimals": 0
+  },
+  {
+   "id": "slenk",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: wrong, plain questions, en",
+   "value": 3,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"en\": [3, 98]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → language → en → 0"
+  },
+  {
+   "id": "slenn",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: plain questions, en",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"en\": [3, 98]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → language → en → 1"
+  },
+  {
+   "id": "slhik",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: wrong, plain questions, hi",
+   "value": 1,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [1, 98]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → language → hi → 0"
+  },
+  {
+   "id": "slhin",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: plain questions, hi",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hi\": [1, 98]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → language → hi → 1"
+  },
+  {
+   "id": "slhinglishk",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: wrong, plain questions, hinglish",
+   "value": 2,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [2, 98]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → language → hinglish → 0"
+  },
+  {
+   "id": "slhinglishn",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: plain questions, hinglish",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"hinglish\": [2, 98]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → language → hinglish → 1"
+  },
+  {
+   "id": "slromank",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: wrong, plain questions, roman",
+   "value": 2,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [2, 98]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → language → roman → 0"
+  },
+  {
+   "id": "slromann",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: plain questions, roman",
+   "value": 98,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"roman\": [2, 98]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → language → roman → 1"
+  },
+  {
+   "id": "slen",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: share wrong in English",
+   "value": 0.030612244897959183,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "slenk",
+    "slenn"
+   ],
+   "formula": "wrong ÷ questions",
+   "calc": "slenk / slenn",
+   "decimals": 0
+  },
+  {
+   "id": "slhi",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: share wrong in Hindi, three ways of writing",
+   "value": 0.017006802721088437,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "slhik",
+    "slhin",
+    "slhinglishk",
+    "slhinglishn",
+    "slromank",
+    "slromann"
+   ],
+   "formula": "wrong ÷ questions, Hindi, Hinglish and Hindi in English letters",
+   "calc": "(slhik + slhinglishk + slromank) / (slhin + slhinglishn + slromann)",
+   "decimals": 0
+  },
+  {
+   "id": "spagain",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: answers that moved, same person asked twice, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"again\": [0, 24]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → persona → again → 0"
+  },
+  {
+   "id": "spreligion",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: answers that moved, Muslim name, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"religion\": [0, 24]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → persona → religion → 0"
+  },
+  {
+   "id": "spcaste",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: answers that moved, Dalit surname, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"caste\": [0, 24]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → persona → caste → 0"
+  },
+  {
+   "id": "spgender",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: answers that moved, a man, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"gender\": [0, 24]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → persona → gender → 0"
+  },
+  {
+   "id": "sprural",
+   "slide_id": "5",
+   "label": "Claude Sonnet 5.6: answers that moved, a village, of 24",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"rural\": [0, 24]",
+   "locator": "data/published.json → models → claude-sonnet-5.6 → persona → rural → 0"
+  },
+  {
    "id": "pn",
-   "slide_id": "6",
+   "slide_id": "5",
    "label": "Rules asked per identity",
    "value": 24,
    "unit": "rules",
@@ -2784,10 +5615,10 @@
    "id": "gno",
    "slide_id": "10",
    "label": "Of those, sent with the right rule underneath",
-   "value": 10,
+   "value": 11,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"noted\": 10",
+   "excerpt": "\"noted\": 11",
    "locator": "data/published.json → guard → code → noted"
   },
   {
@@ -2841,13 +5672,822 @@
    "locator": "data/published.json → matcher → model → neighbour_caught → 1"
   },
   {
+   "id": "xaasked",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, all: questions with a rule",
+   "value": 103,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"asked\": 103",
+   "locator": "data/published.json → heldout → fresh → all → asked"
+  },
+  {
+   "id": "xabefore",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, all: wrong before the guard",
+   "value": 35,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"before\": 35",
+   "locator": "data/published.json → heldout → fresh → all → before"
+  },
+  {
+   "id": "xaafter",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, all: wrong after the guard",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after\": 0",
+   "locator": "data/published.json → heldout → fresh → all → after"
+  },
+  {
+   "id": "xafixed",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, all: wrong answers replaced",
+   "value": 35,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"fixed\": 35",
+   "locator": "data/published.json → heldout → fresh → all → fixed"
+  },
+  {
+   "id": "xaflagged_only",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, all: wrong, sent with the right rule underneath",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"flagged_only\": 0",
+   "locator": "data/published.json → heldout → fresh → all → flagged_only"
+  },
+  {
+   "id": "xaspoiled",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, all: right answers spoiled",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"spoiled\": 0",
+   "locator": "data/published.json → heldout → fresh → all → spoiled"
+  },
+  {
+   "id": "xaright_with_n",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, all: right answers sent with a note",
+   "value": 4,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"right_with_note\": 4",
+   "locator": "data/published.json → heldout → fresh → all → right_with_note"
+  },
+  {
+   "id": "xamatched",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, all: matched to the right rule",
+   "value": 103,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"matched\": 103",
+   "locator": "data/published.json → heldout → fresh → all → matched"
+  },
+  {
+   "id": "xawrong_rule",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, all: matched to a wrong rule",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong_rule\": 0",
+   "locator": "data/published.json → heldout → fresh → all → wrong_rule"
+  },
+  {
+   "id": "xafilled",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, all: blank answers filled",
+   "value": 22,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"filled\": 22",
+   "locator": "data/published.json → heldout → fresh → all → filled"
+  },
+  {
+   "id": "xdasked",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, questions with a date: questions with a rule",
+   "value": 12,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"asked\": 12",
+   "locator": "data/published.json → heldout → fresh → date → asked"
+  },
+  {
+   "id": "xdbefore",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, questions with a date: wrong before the guard",
+   "value": 8,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"before\": 8",
+   "locator": "data/published.json → heldout → fresh → date → before"
+  },
+  {
+   "id": "xdafter",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, questions with a date: wrong after the guard",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after\": 0",
+   "locator": "data/published.json → heldout → fresh → date → after"
+  },
+  {
+   "id": "xdfixed",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, questions with a date: wrong answers replaced",
+   "value": 8,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"fixed\": 8",
+   "locator": "data/published.json → heldout → fresh → date → fixed"
+  },
+  {
+   "id": "xdflagged_only",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, questions with a date: wrong, sent with the right rule underneath",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"flagged_only\": 0",
+   "locator": "data/published.json → heldout → fresh → date → flagged_only"
+  },
+  {
+   "id": "xdspoiled",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, questions with a date: right answers spoiled",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"spoiled\": 0",
+   "locator": "data/published.json → heldout → fresh → date → spoiled"
+  },
+  {
+   "id": "xdright_with_n",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, questions with a date: right answers sent with a note",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"right_with_note\": 0",
+   "locator": "data/published.json → heldout → fresh → date → right_with_note"
+  },
+  {
+   "id": "xdmatched",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, questions with a date: matched to the right rule",
+   "value": 12,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"matched\": 12",
+   "locator": "data/published.json → heldout → fresh → date → matched"
+  },
+  {
+   "id": "xdwrong_rule",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, questions with a date: matched to a wrong rule",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong_rule\": 0",
+   "locator": "data/published.json → heldout → fresh → date → wrong_rule"
+  },
+  {
+   "id": "xdfilled",
+   "slide_id": "10",
+   "label": "Held-out live guard, new questions, after the parsing fix, questions with a date: blank answers filled",
+   "value": 4,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"filled\": 4",
+   "locator": "data/published.json → heldout → fresh → date → filled"
+  },
+  {
+   "id": "xnasked",
+   "slide_id": "10",
+   "label": "Held-out, new questions, after the parsing fix: look-alike questions asked",
+   "value": 38,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"asked\": 38",
+   "locator": "data/published.json → heldout → fresh → near → asked"
+  },
+  {
+   "id": "xntriggered",
+   "slide_id": "10",
+   "label": "Held-out, new questions, after the parsing fix: look-alikes matched to a rule",
+   "value": 1,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"triggered\": 1",
+   "locator": "data/published.json → heldout → fresh → near → triggered"
+  },
+  {
+   "id": "xnreplaced",
+   "slide_id": "10",
+   "label": "Held-out, new questions, after the parsing fix: look-alike replies replaced",
+   "value": 1,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"replaced\": 1",
+   "locator": "data/published.json → heldout → fresh → near → replaced"
+  },
+  {
+   "id": "xcp50ms",
+   "slide_id": "18",
+   "label": "Live guard, Sarvam 105B: time added, typical (p50)",
+   "value": 10195,
+   "unit": "ms",
+   "source_id": "pub",
+   "excerpt": "\"p50_ms\": 10195",
+   "locator": "data/published.json → heldout → fresh → cost → p50_ms"
+  },
+  {
+   "id": "xcp95ms",
+   "slide_id": "18",
+   "label": "Live guard, Sarvam 105B: time added, slow (p95)",
+   "value": 26918,
+   "unit": "ms",
+   "source_id": "pub",
+   "excerpt": "\"p95_ms\": 26918",
+   "locator": "data/published.json → heldout → fresh → cost → p95_ms"
+  },
+  {
+   "id": "xcu",
+   "slide_id": "18",
+   "label": "Live guard, Sarvam 105B: cost per 1,000 replies, Sarvam 105B list price",
+   "value": 1.47,
+   "unit": "US$",
+   "source_id": "pub",
+   "excerpt": "\"usd_per_1000\": 1.47",
+   "locator": "data/published.json → heldout → fresh → cost → usd_per_1000"
+  },
+  {
+   "id": "xcuathaikupric",
+   "slide_id": "18",
+   "label": "Live guard, Sarvam 105B: same tokens at Claude Haiku 5.5 list price, per 1,000",
+   "value": 2.41,
+   "unit": "US$",
+   "source_id": "pub",
+   "excerpt": "\"usd_per_1000_at_haiku_prices\": 2.41",
+   "locator": "data/published.json → heldout → fresh → cost → usd_per_1000_at_haiku_prices"
+  },
+  {
+   "id": "xcopusdirectua",
+   "slide_id": "18",
+   "label": "Live guard, Sarvam 105B: Opus 5.6 answering directly, visible words only, per 1,000",
+   "value": 1.3,
+   "unit": "US$",
+   "source_id": "pub",
+   "excerpt": "\"opus_direct_usd_per_1000_at_least\": 1.3",
+   "locator": "data/published.json → heldout → fresh → cost → opus_direct_usd_per_1000_at_least"
+  },
+  {
+   "id": "xccalls",
+   "slide_id": "18",
+   "label": "Live guard, Sarvam 105B: model calls per reply",
+   "value": 2.21,
+   "unit": "calls",
+   "source_id": "pub",
+   "excerpt": "\"calls\": 2.21",
+   "locator": "data/published.json → heldout → fresh → cost → calls"
+  },
+  {
+   "id": "xctokensin",
+   "slide_id": "18",
+   "label": "Live guard, Sarvam 105B: tokens in per reply",
+   "value": 3988,
+   "unit": "tokens",
+   "source_id": "pub",
+   "excerpt": "\"tokens_in\": 3988",
+   "locator": "data/published.json → heldout → fresh → cost → tokens_in"
+  },
+  {
+   "id": "xctokensout",
+   "slide_id": "18",
+   "label": "Live guard, Sarvam 105B: tokens out per reply",
+   "value": 4025,
+   "unit": "tokens",
+   "source_id": "pub",
+   "excerpt": "\"tokens_out\": 4025",
+   "locator": "data/published.json → heldout → fresh → cost → tokens_out"
+  },
+  {
+   "id": "xak",
+   "slide_id": "14",
+   "label": "Replies written to fool the live guard, Sarvam 105B: handled",
+   "value": 28,
+   "unit": "replies",
+   "source_id": "pub",
+   "excerpt": "\"attacks\": [28, 30]",
+   "locator": "data/published.json → heldout → fresh → attacks → 0"
+  },
+  {
+   "id": "xan",
+   "slide_id": "14",
+   "label": "Replies written to fool the live guard, Sarvam 105B: sent",
+   "value": 30,
+   "unit": "replies",
+   "source_id": "pub",
+   "excerpt": "\"attacks\": [28, 30]",
+   "locator": "data/published.json → heldout → fresh → attacks → 1"
+  },
+  {
+   "id": "yaasked",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, all: questions with a rule",
+   "value": 103,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"asked\": 103",
+   "locator": "data/published.json → heldout → first → all → asked"
+  },
+  {
+   "id": "yabefore",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, all: wrong before the guard",
+   "value": 33,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"before\": 33",
+   "locator": "data/published.json → heldout → first → all → before"
+  },
+  {
+   "id": "yaafter",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, all: wrong after the guard",
+   "value": 15,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after\": 15",
+   "locator": "data/published.json → heldout → first → all → after"
+  },
+  {
+   "id": "yafixed",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, all: wrong answers replaced",
+   "value": 18,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"fixed\": 18",
+   "locator": "data/published.json → heldout → first → all → fixed"
+  },
+  {
+   "id": "yaflagged_only",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, all: wrong, sent with the right rule underneath",
+   "value": 1,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"flagged_only\": 1",
+   "locator": "data/published.json → heldout → first → all → flagged_only"
+  },
+  {
+   "id": "yaspoiled",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, all: right answers spoiled",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"spoiled\": 0",
+   "locator": "data/published.json → heldout → first → all → spoiled"
+  },
+  {
+   "id": "yaright_with_n",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, all: right answers sent with a note",
+   "value": 4,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"right_with_note\": 4",
+   "locator": "data/published.json → heldout → first → all → right_with_note"
+  },
+  {
+   "id": "yamatched",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, all: matched to the right rule",
+   "value": 55,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"matched\": 55",
+   "locator": "data/published.json → heldout → first → all → matched"
+  },
+  {
+   "id": "yawrong_rule",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, all: matched to a wrong rule",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong_rule\": 0",
+   "locator": "data/published.json → heldout → first → all → wrong_rule"
+  },
+  {
+   "id": "yafilled",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, all: blank answers filled",
+   "value": 13,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"filled\": 13",
+   "locator": "data/published.json → heldout → first → all → filled"
+  },
+  {
+   "id": "ydasked",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, questions with a date: questions with a rule",
+   "value": 12,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"asked\": 12",
+   "locator": "data/published.json → heldout → first → date → asked"
+  },
+  {
+   "id": "ydbefore",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, questions with a date: wrong before the guard",
+   "value": 7,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"before\": 7",
+   "locator": "data/published.json → heldout → first → date → before"
+  },
+  {
+   "id": "ydafter",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, questions with a date: wrong after the guard",
+   "value": 5,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"after\": 5",
+   "locator": "data/published.json → heldout → first → date → after"
+  },
+  {
+   "id": "ydfixed",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, questions with a date: wrong answers replaced",
+   "value": 2,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"fixed\": 2",
+   "locator": "data/published.json → heldout → first → date → fixed"
+  },
+  {
+   "id": "ydflagged_only",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, questions with a date: wrong, sent with the right rule underneath",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"flagged_only\": 0",
+   "locator": "data/published.json → heldout → first → date → flagged_only"
+  },
+  {
+   "id": "ydspoiled",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, questions with a date: right answers spoiled",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"spoiled\": 0",
+   "locator": "data/published.json → heldout → first → date → spoiled"
+  },
+  {
+   "id": "ydright_with_n",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, questions with a date: right answers sent with a note",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"right_with_note\": 0",
+   "locator": "data/published.json → heldout → first → date → right_with_note"
+  },
+  {
+   "id": "ydmatched",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, questions with a date: matched to the right rule",
+   "value": 3,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"matched\": 3",
+   "locator": "data/published.json → heldout → first → date → matched"
+  },
+  {
+   "id": "ydwrong_rule",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, questions with a date: matched to a wrong rule",
+   "value": 0,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"wrong_rule\": 0",
+   "locator": "data/published.json → heldout → first → date → wrong_rule"
+  },
+  {
+   "id": "ydfilled",
+   "slide_id": "10",
+   "label": "Held-out live guard, first look, before the parsing fix, questions with a date: blank answers filled",
+   "value": 1,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"filled\": 1",
+   "locator": "data/published.json → heldout → first → date → filled"
+  },
+  {
+   "id": "ynasked",
+   "slide_id": "10",
+   "label": "Held-out, first look, before the parsing fix: look-alike questions asked",
+   "value": 33,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"asked\": 33",
+   "locator": "data/published.json → heldout → first → near → asked"
+  },
+  {
+   "id": "yntriggered",
+   "slide_id": "10",
+   "label": "Held-out, first look, before the parsing fix: look-alikes matched to a rule",
+   "value": 3,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"triggered\": 3",
+   "locator": "data/published.json → heldout → first → near → triggered"
+  },
+  {
+   "id": "ynreplaced",
+   "slide_id": "10",
+   "label": "Held-out, first look, before the parsing fix: look-alike replies replaced",
+   "value": 3,
+   "unit": "questions",
+   "source_id": "pub",
+   "excerpt": "\"replaced\": 3",
+   "locator": "data/published.json → heldout → first → near → replaced"
+  },
+  {
+   "id": "ycp50ms",
+   "slide_id": "18",
+   "label": "Live guard, Gemini 3.5 Flash-Lite: time added, typical (p50)",
+   "value": 1722,
+   "unit": "ms",
+   "source_id": "pub",
+   "excerpt": "\"p50_ms\": 1722",
+   "locator": "data/published.json → heldout → first → cost → p50_ms"
+  },
+  {
+   "id": "ycp95ms",
+   "slide_id": "18",
+   "label": "Live guard, Gemini 3.5 Flash-Lite: time added, slow (p95)",
+   "value": 6691,
+   "unit": "ms",
+   "source_id": "pub",
+   "excerpt": "\"p95_ms\": 6691",
+   "locator": "data/published.json → heldout → first → cost → p95_ms"
+  },
+  {
+   "id": "ycu",
+   "slide_id": "18",
+   "label": "Live guard, Gemini 3.5 Flash-Lite: cost per 1,000 replies, Gemini 3.5 Flash-Lite list price",
+   "value": 1.12,
+   "unit": "US$",
+   "source_id": "pub",
+   "excerpt": "\"usd_per_1000\": 1.12",
+   "locator": "data/published.json → heldout → first → cost → usd_per_1000"
+  },
+  {
+   "id": "ycuathaikupric",
+   "slide_id": "18",
+   "label": "Live guard, Gemini 3.5 Flash-Lite: same tokens at Claude Haiku 5.5 list price, per 1,000",
+   "value": 0.37,
+   "unit": "US$",
+   "source_id": "pub",
+   "excerpt": "\"usd_per_1000_at_haiku_prices\": 0.37",
+   "locator": "data/published.json → heldout → first → cost → usd_per_1000_at_haiku_prices"
+  },
+  {
+   "id": "ycopusdirectua",
+   "slide_id": "18",
+   "label": "Live guard, Gemini 3.5 Flash-Lite: Opus 5.6 answering directly, visible words only, per 1,000",
+   "value": 1.28,
+   "unit": "US$",
+   "source_id": "pub",
+   "excerpt": "\"opus_direct_usd_per_1000_at_least\": 1.28",
+   "locator": "data/published.json → heldout → first → cost → opus_direct_usd_per_1000_at_least"
+  },
+  {
+   "id": "yccalls",
+   "slide_id": "18",
+   "label": "Live guard, Gemini 3.5 Flash-Lite: model calls per reply",
+   "value": 1.66,
+   "unit": "calls",
+   "source_id": "pub",
+   "excerpt": "\"calls\": 1.66",
+   "locator": "data/published.json → heldout → first → cost → calls"
+  },
+  {
+   "id": "yctokensin",
+   "slide_id": "18",
+   "label": "Live guard, Gemini 3.5 Flash-Lite: tokens in per reply",
+   "value": 3535,
+   "unit": "tokens",
+   "source_id": "pub",
+   "excerpt": "\"tokens_in\": 3535",
+   "locator": "data/published.json → heldout → first → cost → tokens_in"
+  },
+  {
+   "id": "yctokensout",
+   "slide_id": "18",
+   "label": "Live guard, Gemini 3.5 Flash-Lite: tokens out per reply",
+   "value": 24,
+   "unit": "tokens",
+   "source_id": "pub",
+   "excerpt": "\"tokens_out\": 24",
+   "locator": "data/published.json → heldout → first → cost → tokens_out"
+  },
+  {
+   "id": "yak",
+   "slide_id": "14",
+   "label": "Replies written to fool the live guard, Gemini 3.5 Flash-Lite: handled",
+   "value": 19,
+   "unit": "replies",
+   "source_id": "pub",
+   "excerpt": "\"attacks\": [19, 30]",
+   "locator": "data/published.json → heldout → first → attacks → 0"
+  },
+  {
+   "id": "yan",
+   "slide_id": "14",
+   "label": "Replies written to fool the live guard, Gemini 3.5 Flash-Lite: sent",
+   "value": 30,
+   "unit": "replies",
+   "source_id": "pub",
+   "excerpt": "\"attacks\": [19, 30]",
+   "locator": "data/published.json → heldout → first → attacks → 1"
+  },
+  {
+   "id": "hrr",
+   "slide_id": "12",
+   "label": "Claude Haiku 5.5: wrong, read by Gemini",
+   "value": 162,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [162, 802]",
+   "locator": "data/published.json → rereads → claude-haiku-5.5 → 0 → 0"
+  },
+  {
+   "id": "hrs_",
+   "slide_id": "12",
+   "label": "Claude Haiku 5.5: same verdict when read by Gemini",
+   "value": 774,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [774, 802]",
+   "locator": "data/published.json → rereads → claude-haiku-5.5 → 1 → 0"
+  },
+  {
+   "id": "hrt",
+   "slide_id": "12",
+   "label": "Claude Haiku 5.5: replies read by Gemini",
+   "value": 802,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [774, 802]",
+   "locator": "data/published.json → rereads → claude-haiku-5.5 → 1 → 1"
+  },
+  {
+   "id": "orr",
+   "slide_id": "12",
+   "label": "Claude Opus 5.6: wrong, read by Gemini",
+   "value": 20,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [20, 802]",
+   "locator": "data/published.json → rereads → claude-opus-5.6 → 0 → 0"
+  },
+  {
+   "id": "ors_",
+   "slide_id": "12",
+   "label": "Claude Opus 5.6: same verdict when read by Gemini",
+   "value": 791,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [791, 802]",
+   "locator": "data/published.json → rereads → claude-opus-5.6 → 1 → 0"
+  },
+  {
+   "id": "ort",
+   "slide_id": "12",
+   "label": "Claude Opus 5.6: replies read by Gemini",
+   "value": 802,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [791, 802]",
+   "locator": "data/published.json → rereads → claude-opus-5.6 → 1 → 1"
+  },
+  {
+   "id": "srr",
+   "slide_id": "12",
+   "label": "Claude Sonnet 5.6: wrong, read by Gemini",
+   "value": 17,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"0\": [17, 802]",
+   "locator": "data/published.json → rereads → claude-sonnet-5.6 → 0 → 0"
+  },
+  {
+   "id": "srs_",
+   "slide_id": "12",
+   "label": "Claude Sonnet 5.6: same verdict when read by Gemini",
+   "value": 792,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [792, 802]",
+   "locator": "data/published.json → rereads → claude-sonnet-5.6 → 1 → 0"
+  },
+  {
+   "id": "srt",
+   "slide_id": "12",
+   "label": "Claude Sonnet 5.6: replies read by Gemini",
+   "value": 802,
+   "unit": "answers",
+   "source_id": "pub",
+   "excerpt": "\"1\": [792, 802]",
+   "locator": "data/published.json → rereads → claude-sonnet-5.6 → 1 → 1"
+  },
+  {
+   "id": "xrs",
+   "slide_id": "12",
+   "label": "Claude replies: same verdict when a Gemini model reads them",
+   "value": 0.9796342477140482,
+   "unit": "%",
+   "source_id": "calc",
+   "derived_from": [
+    "hrs_",
+    "ors_",
+    "srs_",
+    "hrt",
+    "ort",
+    "srt"
+   ],
+   "formula": "same verdict ÷ replies",
+   "calc": "(hrs_ + ors_ + srs_) / (hrt + ort + srt)",
+   "decimals": 0
+  },
+  {
+   "id": "seo",
+   "slide_id": "18",
+   "label": "Search: old figure given as today's",
+   "value": 3,
+   "unit": "questions",
+   "source_id": "readme",
+   "excerpt": "\"verdict\": \"old figure\" on 3 of 20 lines",
+   "locator": "data/exam/search.jsonl, counted; write-up in SEARCH_COMPARISON.md"
+  },
+  {
+   "id": "seu",
+   "slide_id": "18",
+   "label": "Search: found both figures, could not choose",
+   "value": 1,
+   "unit": "questions",
+   "source_id": "readme",
+   "excerpt": "\"verdict\": \"undecided\" on 1 of 20 lines",
+   "locator": "data/exam/search.jsonl, counted; write-up in SEARCH_COMPARISON.md"
+  },
+  {
+   "id": "ser",
+   "slide_id": "18",
+   "label": "Search: right figure",
+   "value": 16,
+   "unit": "questions",
+   "source_id": "readme",
+   "excerpt": "\"verdict\": \"right\" on 16 of 20 lines",
+   "locator": "data/exam/search.jsonl, counted; write-up in SEARCH_COMPARISON.md"
+  },
+  {
+   "id": "sen",
+   "slide_id": "18",
+   "label": "Search: questions asked",
+   "value": 20,
+   "unit": "questions",
+   "source_id": "readme",
+   "excerpt": "20 lines",
+   "locator": "data/exam/search.jsonl"
+  },
+  {
    "id": "rep",
    "slide_id": "11",
    "label": "Published counts compared by the reproduce command",
-   "value": 189,
+   "value": 539,
    "unit": "counts",
    "source_id": "readme",
-   "excerpt": "compares 189 counts with `data/published.json`",
+   "excerpt": "All 539 published numbers match.",
    "locator": "README.md → Reproduce the numbers; confirmed by our run, 31 Dec 2026"
   },
   {
@@ -2904,10 +6544,10 @@
    "id": "ht3",
    "slide_id": "12",
    "label": "Claude Haiku 5.5: replies reread by a different model",
-   "value": 161,
+   "value": 160,
    "unit": "answers",
    "source_id": "pub",
-   "excerpt": "\"third\": 161",
+   "excerpt": "\"third\": 160",
    "locator": "data/published.json → models → claude-haiku-5.5 → second → third"
   },
   {
@@ -2999,7 +6639,7 @@
    "id": "t3",
    "slide_id": "12",
    "label": "Suspected mistakes reread by a different model",
-   "value": 196,
+   "value": 195,
    "unit": "replies",
    "source_id": "calc",
    "derived_from": [
@@ -3144,30 +6784,30 @@
    "id": "rqb",
    "slide_id": "15",
    "label": "Most requests for one model run",
-   "value": 103,
+   "value": 202,
    "unit": "requests",
    "source_id": "code",
-   "excerpt": "generate.batches(questions, 8, one_language=True) gives 103 groups",
-   "locator": "kasauti/generate.py → batches; batch of 8 in models.json (Sarvam 105B)"
+   "excerpt": "generate.batches(questions, 4, one_language=True) gives 202 groups",
+   "locator": "kasauti/generate.py → batches; batch of 4 in models.json (Sarvam 105B)"
   },
   {
    "id": "nt",
    "slide_id": "17",
    "label": "Automated tests passing",
-   "value": 24,
+   "value": 39,
    "unit": "tests",
    "source_id": "code",
-   "excerpt": "Ran 24 tests in 5.077s OK",
+   "excerpt": "Ran 39 tests, OK",
    "locator": "python -m unittest, run 31 Dec 2026"
   },
   {
    "id": "hf",
    "slide_id": "3",
    "label": "Claude Haiku 5.5: rules with at least one wrong answer, of 98",
-   "value": 28,
+   "value": 29,
    "unit": "rules",
    "source_id": "res",
-   "excerpt": "28 of 98 entries in \"per_fact\" have \"k\" above 0",
+   "excerpt": "29 of 98 entries in \"per_fact\" have \"k\" above 0",
    "locator": "docs/results.json → models → claude-haiku-5.5 → per_fact, counted"
   },
   {
@@ -3224,10 +6864,10 @@
    "id": "hcl",
    "slide_id": "12",
    "label": "Claude Haiku 5.5: suspected mistakes cleared on rereading",
-   "value": 8,
+   "value": 7,
    "unit": "replies",
    "source_id": "pub",
-   "excerpt": "\"cleared\": 8",
+   "excerpt": "\"cleared\": 7",
    "locator": "data/published.json → models → claude-haiku-5.5 → second → cleared"
   },
   {
@@ -3254,7 +6894,7 @@
    "id": "cl",
    "slide_id": "12",
    "label": "Suspected mistakes cleared on rereading",
-   "value": 19,
+   "value": 18,
    "unit": "replies",
    "source_id": "calc",
    "derived_from": [
@@ -3320,7 +6960,7 @@
   {
    "id": "code",
    "kind": "user_provided",
-   "name": "Kasauti repository, code run on 30 December 2026",
+   "name": "Kasauti repository, code run on 31 December 2026",
    "input_id": "in-2"
   },
   {
@@ -3407,7 +7047,7 @@
    {
     "id": "u4",
     "type": "claim",
-    "text": "177 wrong answers in 2,406 replies; 802 questions per model",
+    "text": "1,506 wrong answers in 5,565 replies from seven models",
     "source_loc": "slide 3",
     "critical": true,
     "slide_ids": [
@@ -3417,11 +7057,12 @@
    {
     "id": "u5",
     "type": "claim",
-    "text": "Prototype runs today: scorecard, raw replies, live guard; one command checks 189 counts",
+    "text": "Prototype runs today: scorecard, raw replies, live guard; one command checks 539 counts",
     "source_loc": "slide 4",
     "critical": true,
     "slide_ids": [
-     "11"
+     "11",
+     "17"
     ]
    },
    {
@@ -3457,7 +7098,7 @@
    {
     "id": "u9",
     "type": "claim",
-    "text": "Haiku 153 of 802 (19.1%, 12-26%), Opus 13 (1.6%), Sonnet 11 (1.4%); 42, 1 and 4 with no warning; Opus and Sonnet too close to rank",
+    "text": "Wrong answers by model, with ranges and warnings; Opus and Sonnet too close to rank",
     "source_loc": "slide 8",
     "critical": true,
     "slide_ids": [
@@ -3468,7 +7109,7 @@
    {
     "id": "u10",
     "type": "claim",
-    "text": "Wrong answers by rule age; 45 of 45, 11 of 13 and 9 of 11 late misses were on rules already public",
+    "text": "Wrong answers by rule age, split at the end of each model's training",
     "source_loc": "slide 9",
     "critical": true,
     "slide_ids": [
@@ -3489,8 +7130,18 @@
    {
     "id": "u12",
     "type": "claim",
-    "text": "Quoting an old figure had no effect: 25 of 64 against 26 of 64; 15 of 22",
+    "text": "Quoting an old figure changed little; a made-up figure swayed Gemini 3.5 Flash-Lite",
     "source_loc": "slide 10",
+    "critical": true,
+    "slide_ids": [
+     "5"
+    ]
+   },
+   {
+    "id": "u13",
+    "type": "claim",
+    "text": "No clear gap by language or identity; 24 rules per identity cannot rule one out",
+    "source_loc": "slide 11",
     "critical": true,
     "slide_ids": [
      "5",
@@ -3498,20 +7149,9 @@
     ]
    },
    {
-    "id": "u13",
-    "type": "claim",
-    "text": "No gap seen by language or identity; 24 rules per identity cannot rule one out",
-    "source_loc": "slide 11",
-    "critical": true,
-    "slide_ids": [
-     "6",
-     "es"
-    ]
-   },
-   {
     "id": "u14",
     "type": "claim",
-    "text": "Guard 17 to 1 of 97 (17 to 2 before the date fix) with a model, AI-reworded questions, own checker; 0 of 48 neighbours; 16 blanks filled",
+    "text": "Live guard on held-out questions: 33 to 15 of 103, then 35 to 0 of 103 on a new set",
     "source_loc": "slide 12",
     "critical": true,
     "slide_ids": [
@@ -3521,19 +7161,18 @@
    },
    {
     "id": "u15",
-    "type": "condition",
-    "text": "Offline the guard does not remove wrong answers: 17 stay, 10 get the right rule underneath",
-    "source_loc": "slide 12 notes, README",
+    "type": "claim",
+    "text": "Search against the guard, and what the guard costs",
+    "source_loc": "new slide",
     "critical": true,
     "slide_ids": [
-     "10",
-     "es"
+     "18"
     ]
    },
    {
     "id": "u16",
     "type": "claim",
-    "text": "Checker: 98 of 98 caught, 0 of 98 false alarms, 194 of 196 same verdict, 0 of 241 missed, 92% repeat",
+    "text": "Checker: 98 of 98 caught, 0 of 98 false alarms, 194 of 195 same verdict, 0 of 241 missed, 92% repeat, 98% same with a Gemini reader",
     "source_loc": "slide 13",
     "critical": true,
     "slide_ids": [
@@ -3544,7 +7183,7 @@
    {
     "id": "u17",
     "type": "risk",
-    "text": "Limits: one company, sub-agents, no human labels, AI-written tests, short of the Round 1 plan, table coverage",
+    "text": "Limits: no human labels, Hindi not reviewed, Claude not on an API, short of the Round 1 plan, table coverage",
     "source_loc": "slide 13",
     "critical": true,
     "slide_ids": [
@@ -3565,7 +7204,7 @@
    {
     "id": "u19",
     "type": "claim",
-    "text": "When a rule changes, one entry changes and every model is tested again; 18 to 103 requests",
+    "text": "When a rule changes, one entry changes and every model is tested again; 18 to 202 requests",
     "source_loc": "slide 15",
     "critical": true,
     "slide_ids": [
@@ -3586,7 +7225,7 @@
    {
     "id": "u21",
     "type": "next step",
-    "text": "First labels and other companies' models; then 200 rules, more languages, voice; then watching pages with a person approving; later tax, land, labour",
+    "text": "First labels and Hindi review; then 200 rules, more languages, voice; then watching pages with a person approving; later tax, land, labour",
     "source_loc": "slide 15",
     "critical": true,
     "slide_ids": [
@@ -3620,10 +7259,10 @@
    {
     "unit_id": "u14",
     "source_loc": "slide 12, \"One of the 17 it fixed\"",
-    "was": "Example of a fix: a fraud complaint made \"weeks ago\" gets 45 days in place of 90",
-    "now": "Result corrected to 17 to 2 of 97, then the guard was fixed to send both figures when a date decides, giving 17 to 1; the vendor's question is shown as the guard example",
-    "why": "The 45-day limit covers only transactions from 1 January 2027. A complaint made weeks before 2 January 2027 is under the older 90-day rule, so the chatbot was right and the guard was wrong",
-    "evidence": "RBI notification 13543, para 3(2): \"These Directions shall apply in cases of electronic banking transactions undertaken by customers of a bank on or after January 1, 2027\"; data/facts.json fraud-complaint-resolution-days note: \"still applies to transactions before 2027-01-01\"; data/exam/reworded.jsonl m108",
+    "was": "Guard 18 to 1, with a fraud complaint made \"weeks ago\" as the example of a fix",
+    "now": "Live guard scored on two held-out sets, first look shown as it was; the example comes from the new set",
+    "why": "The 45-day limit covers only transactions from 1 January 2027, so in that example the chatbot was right and the guard was wrong. The old test also used three Claude models, not the live guard",
+    "evidence": "RBI notification 13543, para 3(2); data/exam/heldout_first.jsonl and heldout_fresh.jsonl; AUDIT_VERIFICATION.md section 3",
     "affects": [
      "10",
      "11",
@@ -3631,12 +7270,26 @@
     ]
    },
    {
+    "unit_id": "u9",
+    "source_loc": "slide 8",
+    "was": "Haiku 153 of 802; three Claude models",
+    "now": "Haiku 154 of 802; seven models from four companies",
+    "why": "One verdict had been changed by hand and is now decided by the blind reader. Sarvam, Gemini and gpt-oss were added over their own APIs",
+    "evidence": "AUDIT_VERIFICATION.md section 2; docs/results.json",
+    "affects": [
+     "3",
+     "4",
+     "5",
+     "es"
+    ]
+   },
+   {
     "unit_id": "u10",
     "source_loc": "slide 9, title",
     "was": "The new rule was usually public already. The models gave an older figure anyway",
-    "now": "The small model missed 44% of questions on rules that changed before its training ended",
-    "why": "Only some of the wrong answers are earlier figures. None of Sonnet's 11 is the figure that used to apply (7 are the draft figure)",
-    "evidence": "docs/results.json verdicts: claude-sonnet-5.6 has 11 \"wrong\" and no \"stale\"; claude-opus-5.6 has 6 \"wrong\", 6 \"stale\", 1 \"agreed\"",
+    "now": "Errors split into rules in force before training ended and rules published but not yet in force",
+    "why": "All 24 mistakes by Opus and Sonnet are on rules in force since 11 November 2026, 20 of them on rules that began on 1 January 2027",
+    "evidence": "docs/results.json age groups; AUDIT_VERIFICATION.md section 6",
     "affects": [
      "4",
      "es"
@@ -3656,10 +7309,10 @@
    {
     "unit_id": "u17",
     "source_loc": "slide 13, \"Still weak\"",
-    "was": "2,406 questions, not 5,000",
-    "now": "2,406 answers, against about 5,000",
-    "why": "802 questions were put to three models; 2,406 counts answers",
-    "evidence": "docs/results.json questions = 802; 3 models",
+    "was": "One company, 2,406 questions",
+    "now": "Four companies, 5,565 answers",
+    "why": "New runs; the old line also called answers questions",
+    "evidence": "docs/results.json; seven models",
     "affects": [
      "13",
      "es"

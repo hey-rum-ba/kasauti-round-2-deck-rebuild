@@ -32,4 +32,4 @@ Slide images and the PDF go to `out/`, which is not saved here.
 
 This is the only Round 2 deck. The older 16-slide `Kasauti_Round2.pptx` is retired: it reports the guard as 18 to 1, which was wrong, and shows a fix that was not a fix.
 
-@GUARD
+**The guard, on questions it had never seen.** Wrong answers reaching the user fell from 35 to 0 of 103 on the new set. Our first look, before we fixed a fault in our own parser, went only from 33 to 15 of 103. Slide 11 shows both. In the new set two hedged replies still went out with a wrong figure beside the right one, with the official rule as a note. The guard costs about as much as asking Opus 5.6 directly and adds about 10 seconds with Sarvam. Slide 12 says so.

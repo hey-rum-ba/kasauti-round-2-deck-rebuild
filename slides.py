@@ -29,7 +29,7 @@ slide('2','2','Kasauti breaks the chatbot, proves each break, then puts a guard 
  {'kind':'process','steps':[
   {'header':'Break it','detail':['Everyday questions in four ways of writing','Traps: a wrong figure quoted, an amount just past a limit, a different person'],'point':ref('nq'),'point_caption':'questions put to each of seven models'},
   {'header':'Prove it','detail':['A language model copies down the figure each reply claims','Plain code compares that figure with the official rule and gives the verdict'],'point':ref('allw'),'point_caption':f'wrong answers found in {sum(P["models"][m]["wrong"][1] for m,_ in M.values()):,} replies','emphasis':True},
-  {'header':'Fix it','detail':['The guard sits between any chatbot and the person','It swaps a wrong figure for the official one, with its link'],'point':ref('xaafter'),'point_caption':f"wrong answers left of {V['xabefore']} on {V['xaasked']} questions the guard had never seen"}]},
+  {'header':'Fix it','detail':['The guard sits between any chatbot and the person','It swaps a wrong figure for the official one, with its link'],'point':ref('xaafter'),'point_caption':f"wrong answers left of {V['xabefore']}, on {V['xaasked']} questions new to the guard"}]},
  rat='Happens in steps -> process',
  so_what='What is different: one dated table of Indian money rules runs both the test and the guard, and code gives every verdict',
  footnotes=['A kasauti is the touchstone a jeweller rubs gold on to see if it is real. Guard result: AI-written questions, Sarvam 105B running every step of the live guard, scored by our own checker. Gemini 3.8 Flash answered 753 of the 802'])
@@ -102,9 +102,9 @@ slide('10','3',f"On questions it had never seen, the live guard cut wrong answer
  unit_line='**Wrong answers reaching the user**, live guard, Sarvam 105B as the chatbot, scored by our own checker',
  layout=side('The first look found a fault, so we tested again',[
   f"**The fault:** our code threw away half the rule matches ({V['yamatched']} of {V['yaasked']} got through). We fixed it on older questions, then wrote a new set",
-  f"**Right answers:** {V['xaspoiled']} spoiled in the new set; {V['xaright_with_n']} were sent with a note added",
+  f"**Left alone:** {V['xaspoiled']} right answers spoiled. {V['xaright_with_n']} replies went out with the rule as a note; two of them named a wrong figure beside the right one",
   f"**Dates:** wrong answers went from {V['xdbefore']} to {V['xdafter']} on {V['xdasked']} questions about events near a change",
-  f"**Look-alikes:** {V['xnreplaced']} of {V['xnasked']} replies were replaced where no rule fits the question"]),
+  f"**Look-alikes:** {V['xnreplaced']} of {V['xnasked']} replies was replaced, though no rule fits the question"]),
  footnotes=['Qwen 3.8 27B wrote the questions and read the replies for scoring. The first guard was Gemini 3.5 Flash-Lite; its free daily limit ran out, so Sarvam 105B ran the second. The two sets are not a like-for-like comparison',
   f"An earlier test with three Claude models went from {V['ugb']} to {V['uga']} of {V['ugn']}. We fixed a date fault on those same questions, so it is not independent evidence"])
 
@@ -123,7 +123,7 @@ slide('18','3','Search finds most new rules but cannot show when they apply, whi
 slide('11','3','The prototype runs today: a wrong reply goes in, and a short sourced message comes out','text-columns','structure',
  {'kind':'text','style':'columns','columns':[
   {'header':'The scorecard shows where each model breaks','detail':['One mark per question. Click it to read the reply']},
-  {'header':'The guard sends a short message in her own language','detail':[EX['line']],'emphasis':True}]},
+  {'header':'The guard sends a short message in the same language','detail':[EX['line']],'emphasis':True}]},
  rat='Two screens of the working prototype -> columns with screenshots',
  footnotes=[EX['foot']])
 
@@ -152,7 +152,7 @@ slide('14','4','The test uses no personal data, and anyone can challenge a verdi
   {'header':'Privacy','detail':['Questions are invented and names are made up','The guard stores no user messages']},
   {'header':'Security','detail':['API keys are never saved','The page runs only on your computer',f"Handled {V['xak']} of {V['xan']} trick replies"]},
   {'header':'Fairness','detail':['One question, asked under different names, castes, genders and places','We report what we cannot rule out']},
-  {'header':'Honesty','detail':['"I don\'t know" is never counted as wrong','Neither is an old figure described as old']},
+  {'header':'Honesty','detail':['"I don\'t know" is never counted as wrong','Nor is a figure described as old']},
   {'header':'Openness','detail':['Every reply, setting and date is public','Open licence (MIT)']},
   {'header':'Human control','detail':['Anyone can label replies and compare with us','The guard says when no rule applies']}]},
  rat='Made of six elements -> framework tiles',
