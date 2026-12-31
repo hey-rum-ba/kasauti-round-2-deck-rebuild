@@ -9,13 +9,12 @@ i=[d['id'] for d in spec['slides']].index('11'); s=sl[i]
 # the two white column boxes are the tallest rectangles on the slide
 boxes=sorted([x for x in s.shapes if x.height>Inches(2.5) and Inches(4)<x.width<Inches(8)],key=lambda x:x.left)
 cols=sorted({(b.left,b.top,b.width,b.height) for b in boxes}); cols=[c for c in cols if c[3]==max(k[3] for k in cols)][:2]; assert len(cols)==2,cols
-CROP={'image-4-1.png':(.075,.385,.925,.96),'image-4-3.png':(.075,.36,.925,.985)}
-M='assets/'
-for (x,y,w,h),(f,alt) in zip(cols,[('image-4-1.png','Kasauti scorecard: one mark per question for each of three models, wrong answers in red and pink'),('image-4-3.png','Kasauti guard: a reply of ₹10,000 is replaced by ₹15,000 with the Cabinet release link')]):
+M='assets/'; EXA=json.load(open('example.json'))
+for (x,y,w,h),(f,alt) in zip(cols,[('image-4-1.png','Kasauti scorecard: one mark per question for each of seven models, wrong answers in red and pink'),('image-4-3.png',''+EXA['alt']+'')]):
     top=y+Inches(1.62); H=y+h-top-Inches(.12); W=w-Inches(.24)
-    pic=s.shapes.add_picture(M+f,x+Inches(.12),top); L,Tp,R_,Bt=CROP[f]; ar=((R_-L)*2560)/((Bt-Tp)*1600)
+    pic=s.shapes.add_picture(M+f,x+Inches(.12),top); ar=pic.width/pic.height
     if W/ar>H: W=int(H*ar)
-    H=int(W/ar); pic.crop_left,pic.crop_top,pic.crop_right,pic.crop_bottom=L,Tp,1-R_,1-Bt
+    H=int(W/ar)
     pic.left,pic.top,pic.width,pic.height=x+(w-W)//2,top,W,H; pic.name=alt.split(':')[0]; pic._element.nvPicPr.cNvPr.set('descr',alt)
     pic.line.color.rgb=RGBColor(0xB9,0xC3,0xCE); pic.line.width=Emu(9525)
 q1=sl[[d['id'] for d in spec['slides']].index('1')]; closed=0   # the template opens each quote with an ornament and never closes it
