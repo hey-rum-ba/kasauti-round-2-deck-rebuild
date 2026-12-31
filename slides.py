@@ -71,7 +71,7 @@ slide('7','2','Code turns official rules into test questions, with a link and a 
   {'header':'One entry holds the figure and its history','unit_line':'**Example entry**, data/facts.json','body':T(['What it holds'],[('Rule','First PM SVANidhi loan'),('Now','₹15,000'),('Before','₹10,000'),('Changed','27 August 2025'),('Page','pmindia.gov.in, Cabinet release'),('Asked in','4 ways of writing')],'definition')},
   {'header':'Questions come in five types','unit_line':'**Questions by type**, 802 questions','body':ch('bar',['Asked plainly','Quotes a wrong figure','Same question, new person','Just past a limit','Asks for the source'],[('Questions',['qplain','qpremise','qpersona','qboundary','qsource'])],sort='none',value_format='0')}]},
  rat='Inputs, record and outputs -> three panels',
- footnotes=['37 of the 98 rules changed or began since September 2024. Code works out the wrong figures from the right one. The Hindi wording was written with AI help and still needs a full native-speaker review'])
+ footnotes=['37 of the 98 rules changed or began since September 2024. Code works out the wrong figures from the right one. The Hindi wording was written with AI help and read by a team member after the runs'])
 
 slide('8','2','The test and the live guard share one table of rules and one judge','process-flow','structure',
  {'kind':'process','steps':[
@@ -139,7 +139,7 @@ slide('12','4','We tested the tester first: it caught every planted error and ra
 slide('13','4','No person has checked the AI readers yet, and that is the first thing we will fix','comparison-table','argument',
  T(['What it means for the numbers','What fixes it'],[
   ('No human labels','AI wrote the exam questions and AI read the replies','150 replies are drawn and the labelling page is ready. One command then gives precision, recall and Cohen\'s kappa'),
-  ('Hindi not reviewed','The Hindi wording was written with AI help. A bad phrase could cost a model marks','A review sheet flags 43 lines for a native speaker on our team'),
+  ('Stiff Hindi','A team member read our Hindi after the runs. 32 test questions could sound more natural, which may cost a model marks','The smoother wording is approved and goes into the next question set'),
   ('Claude not on an API','Claude runs went through sub-agents, 54 questions at a time. Their background notes may have mentioned this project','Rerun over the API once we have an Anthropic key'),
   ('A blind spot','A false statement with no figure, or a right figure with a made-up condition, is not counted','Human labels will show how many we miss'),
   ('Free plans','Gemini 3.8 Flash answered 753 of 802 questions before its daily limit','Finish on the next day\'s allowance; the same command carries on'),
@@ -244,7 +244,7 @@ spec=dict(spec_version='0.1',mode='deck_detailed',
      dict(text='The engine needs only Python, and all code and replies are open',slide_id='17')])],
   next_steps=[
    dict(action='Label the 150 drawn replies by hand and publish where people disagree with our checker',owner='Team Hash Code',timing='First'),
-   dict(action='Have a native speaker review the 43 flagged lines of Hindi',owner='Team Hash Code',timing='First'),
+   dict(action='Ask the models again with the 32 reworded Hindi questions',owner='Team Hash Code',timing='First'),
    dict(action='Grow to 200 rules, more languages and voice notes, and check what cited sources say',owner='Team Hash Code',timing='Then'),
    dict(action='Try the guard with one helpline or bank chatbot',owner='Team Hash Code',timing='Then'),
    dict(action='Watch official pages for changes, with a person approving each new entry',owner='Team Hash Code',timing='After that'),

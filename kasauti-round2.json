@@ -20,7 +20,7 @@
   {
    "id": "in-2",
    "kind": "file",
-   "label": "Repository github.com/hey-rum-ba/kasauti, branch claude/round2-audit, commit 698f28a"
+   "label": "Repository github.com/hey-rum-ba/kasauti, branch claude/round2-audit, commit 9f0b0d0"
   }
  ],
  "storyline": {
@@ -119,7 +119,7 @@
     "timing": "First"
    },
    {
-    "action": "Have a native speaker review the 43 flagged lines of Hindi",
+    "action": "Ask the models again with the 32 reworded Hindi questions",
     "owner": "Team Hash Code",
     "timing": "First"
    },
@@ -908,7 +908,7 @@
    },
    "speaker_notes": "Every rule comes from a Reserve Bank or government page. For each one we keep the figure, the old figure, the date it changed and the link. Code then turns each rule into questions. The wrong figures we quote are worked out by code from the right one. Some are asked plainly. Others quote a wrong figure, sit just past a limit, come from a different person, or ask for the source.",
    "footnotes": [
-    "37 of the 98 rules changed or began since September 2024. Code works out the wrong figures from the right one. The Hindi wording was written with AI help and still needs a full native-speaker review"
+    "37 of the 98 rules changed or began since September 2024. Code works out the wrong figures from the right one. The Hindi wording was written with AI help and read by a team member after the runs"
    ],
    "unit_line": "**Data sources and processing**"
   },
@@ -1401,13 +1401,13 @@
       ]
      },
      {
-      "label": "Hindi not reviewed",
+      "label": "Stiff Hindi",
       "cells": [
        {
-        "text": "The Hindi wording was written with AI help. A bad phrase could cost a model marks"
+        "text": "A team member read our Hindi after the runs. 32 test questions could sound more natural, which may cost a model marks"
        },
        {
-        "text": "A review sheet flags 43 lines for a native speaker on our team"
+        "text": "The smoother wording is approved and goes into the next question set"
        }
       ]
      },
@@ -1457,7 +1457,7 @@
      }
     ]
    },
-   "speaker_notes": "We want to be plain about the limits. No person has labelled the real replies yet. The batch of a hundred and fifty is drawn, and our team starts there. Nobody has checked our Hindi either. The Claude models ran inside a coding tool, because we have no key for them. If a reply says something false without a figure, we do not count it. And we have about half the rules we planned in Round 1. Each of these has a next step.",
+   "speaker_notes": "We want to be plain about the limits. No person has labelled the real replies yet. The batch of a hundred and fifty is drawn, and our team starts there. One of us has read our Hindi, but only after the runs. Thirty-two questions could sound more natural, and we will use the better wording next time. The Claude models ran inside a coding tool, because we have no key for them. If a reply says something false without a figure, we do not count it. And we have about half the rules we planned in Round 1. Each of these has a next step.",
    "footnotes": [
     "The guard knows only the rules in its table. It passes everything else through and says so. With languages mixed, Haiku answered 95 of 243 English questions in Hindi or Hinglish; later runs asked one language at a time. Source: README.md"
    ]
@@ -1796,7 +1796,7 @@
    "id": "end",
    "role": "end_page",
    "status": "filled",
-   "speaker_notes": "Next, we want people to label the real replies, and a native speaker to go through our Hindi. After that come more rules, more languages and voice notes, and a trial with one real helpline or bank. Everything is in the repository. Please run it and tell us where we are wrong. Thank you.",
+   "speaker_notes": "Next, we want people to label the real replies, and we will ask the models again with more natural Hindi. After that come more rules, more languages and voice notes, and a trial with one real helpline or bank. Everything is in the repository. Please run it and tell us where we are wrong. Thank you.",
    "archetype": "end-page",
    "message_type": "navigation"
   }
