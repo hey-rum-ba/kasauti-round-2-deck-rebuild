@@ -18,6 +18,13 @@ for (x,y,w,h),(f,alt) in zip(cols,[('image-4-1.png','Kasauti scorecard: one mark
     H=int(W/ar); pic.crop_left,pic.crop_top,pic.crop_right,pic.crop_bottom=L,Tp,1-R_,1-Bt
     pic.left,pic.top,pic.width,pic.height=x+(w-W)//2,top,W,H; pic.name=alt.split(':')[0]; pic._element.nvPicPr.cNvPr.set('descr',alt)
     pic.line.color.rgb=RGBColor(0xB9,0xC3,0xCE); pic.line.width=Emu(9525)
+q1=sl[[d['id'] for d in spec['slides']].index('1')]; closed=0   # the template opens each quote with an ornament and never closes it
+orn=[x for x in q1.shapes if x.has_text_frame and x.text_frame.text.strip()=='\u201c']
+for o in orn:
+    t=min((x for x in q1.shapes if x.has_text_frame and x.top>=o.top and abs(x.left-o.left)<Inches(.4) and len(x.text_frame.text)>40),key=lambda x:x.top)
+    rs=[z for para in t.text_frame.paragraphs for z in para.runs if z.text]; rs[0].text='\u201c'+rs[0].text; rs[-1].text=rs[-1].text.rstrip()+'\u201d'
+    d_=t.top-o.top; t.top=o.top; t.height=t.height+d_; o._element.getparent().remove(o._element); closed+=1
+assert closed==3,closed
 from pptx.enum.shapes import MSO_SHAPE,MSO_CONNECTOR
 from pptx.enum.text import PP_ALIGN,MSO_ANCHOR
 from pptx.util import Pt
